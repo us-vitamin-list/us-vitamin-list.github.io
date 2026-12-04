@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<title>美国保健品常备清单</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+/* VOICE a calm iPhone-style catalogue for people who know each other: what's here, what it does, what it costs
+   IDEA an Apple-like menu: large title, category tabs, grouped white lists, one clear action that ends in WeChat
+   PICTURE official product images on white, nothing else
+   COLOUR neutral greys and near-black ink; WeChat green only for the send-to-WeChat action and savings
+   TYPE system fonts only (PingFang on iPhone), no external fonts so it loads fast in China
+   LAYOUT single column up to 640px; sticky tabs; fixed bottom bar; bottom sheet for details */
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#424245;--mute:#6e6e73;--line:#e5e5ea;--fill:#f0f0f2;--wx:#07c160;--save:#0a8a43;--warn:#c4410c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.top{padding:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:center;gap:8px;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:calc(22px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 46px;background:linear-gradient(165deg,#cdeedb 0%,#e6f6ec 50%,var(--bg) 100%)}
+.ship{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--save);border-radius:999px;padding:3px 10px}
+h1{margin:10px 0 0;font-size:31px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.hsub{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink2)}
+.hsub span{font-size:12.5px;font-weight:500;color:var(--mute)}
+.shelf{position:relative;height:150px}
+.shelf span{position:absolute;width:78px;height:92px;background:#fff;border-radius:16px;box-shadow:0 8px 22px rgba(0,60,30,.12);display:grid;place-items:center;overflow:hidden}
+.shelf img{width:88%;height:88%;object-fit:contain}
+.shelf span:nth-child(1){left:-10px;top:44px;transform:rotate(-10deg)}
+.shelf span:nth-child(2){left:34px;top:0;transform:rotate(2deg);z-index:2;width:80px;height:96px}
+.shelf span:nth-child(3){left:72px;top:58px;transform:rotate(11deg);width:70px;height:84px}
+.vals{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-30px;background:var(--card);border-radius:18px;padding:14px 4px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.vals div{padding:0 8px;text-align:center}
+.vals div+div{border-left:1px solid var(--line)}
+.vals svg{display:block;width:24px;height:24px;margin:0 auto 5px;fill:none;stroke:var(--save);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vals b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.vals p{margin:3px 0 0;font-size:12px;line-height:1.35;color:var(--mute)}
+.vals .num{color:var(--save);font-weight:600}
+.how{list-style:none;margin:10px 0 0;padding:12px 14px;background:var(--card);border-radius:18px;display:grid;gap:9px}
+.how li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink2)}
+.how i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#e3f6ea;color:var(--save);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.how em{font-style:normal;font-weight:600;color:var(--ink);background:var(--fill);border-radius:6px;padding:0 6px;margin:0 2px}
+.how em.g{background:var(--wx);color:#fff}
+.how li.howtip{display:block;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:9px}
+.how .go{color:#0066cc;font-weight:600;text-decoration:none}
+.lead{margin:22px 0 0;font-size:18px}
+.search{position:relative;margin:12px 0 0}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 42px;border:1px solid #e5e5ea;border-radius:14px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:none;border-color:var(--wx)}
+.search button{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:#d8d8de;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:22px;padding:0}
+.qcount{margin:10px 2px 0;font-size:13.5px;color:var(--mute)}
+.none{margin:10px 0 0;background:var(--card);border-radius:18px;padding:18px;font-size:15px;line-height:1.6}
+.none button{display:block;margin-top:10px;border:0;border-radius:12px;background:var(--wx);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:10px 16px}
+.searching .menu{display:block;margin-left:0}
+.searching .tabs{display:none}
+.item.hide,.grp.hide{display:none}
+.menu{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;margin:10px 0 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.req{margin-top:30px;scroll-margin-top:16px}
+.reqbox{padding:14px 16px}
+.reqbox p{margin:0;font-size:14px;color:var(--ink2)}
+.reqbox .tip{margin-top:8px;font-size:12.5px;color:var(--mute)}
+.reqbox textarea{display:block;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font:inherit;font-size:16px;line-height:1.45;resize:vertical;color:var(--ink)}
+.tabs{position:sticky;top:0;align-self:start;z-index:5;max-height:calc(100vh - 76px - env(safe-area-inset-bottom,0px));overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;background:#ebebef;border-radius:0 16px 16px 0;padding:6px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;font-size:14px;font-weight:500;color:var(--mute);padding:14px 6px;line-height:1.3;text-align:center;position:relative}
+.tabs button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.tabs button[aria-current=true]::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--wx)}
+.grp{scroll-margin-top:10px}
+.grp+.grp{margin-top:20px}
+.grp h2{font-size:17px;margin-bottom:8px}
+.grp h2 span{font-size:13px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px;padding:12px;position:relative;cursor:pointer}
+.item+.item::before{content:"";position:absolute;top:0;left:95px;right:0;height:1px;background:var(--line)}
+.pic{width:72px;height:72px;border-radius:14px;background:#f2f2f5;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.bd{margin:0;font-size:12px;color:var(--mute);font-weight:500}
+.item h3{margin:1px 0 0;font-size:15.5px;font-weight:600;line-height:1.3}
+.no{display:inline-block;min-width:22px;box-sizing:border-box;padding:0 5px;margin-right:6px;border-radius:6px;background:#e3f6ea;color:var(--save);font-size:12.5px;font-weight:700;text-align:center;line-height:20px;vertical-align:1.5px;font-variant-numeric:tabular-nums}
+.item .en2{margin:2px 0 0;font-size:12px;color:var(--mute);line-height:1.35}
+.wxhow{display:none}
+.fn{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.spec{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.spec .low{color:var(--warn)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.price{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.price small{font-size:13px;font-weight:600;margin-right:1px}
+.price.ask{font-size:16px}
+.usd{margin:1px 0 0;font-size:12px;color:var(--mute)}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--wx);color:#fff;font-size:21px;box-shadow:0 3px 8px rgba(7,193,96,.3);line-height:1;display:grid;place-items:center}
+.stp{flex:none;display:flex;align-items:center;background:var(--fill);border-radius:999px;height:34px}
+.stp button{width:34px;height:34px;border:0;background:none;font-size:20px;line-height:1}
+.stp output{min-width:18px;text-align:center;font-weight:600;font-size:15px}
+.fine{font-size:12.5px;color:var(--mute);margin:16px 4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:608px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bsum{font-size:14px;color:var(--mute);line-height:1.3}
+.bsum b{color:var(--ink);font-size:17px}
+.wx{flex:none;border:0;background:var(--wx);color:#fff;font-weight:600;font-size:16px;height:46px;padding:0 22px;border-radius:999px}
+.wx.off{background:#c7c7cc}
+.ink{border:0;background:var(--wx);color:#fff;font-weight:600;font-size:16px;height:48px;padding:0 22px;border-radius:999px}
+:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10;opacity:0;pointer-events:none;transition:opacity .25s}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;z-index:11;background:var(--card);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.sheet.on{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:8px auto 0}
+.x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:#3a3a3c;font-size:18px;line-height:1;z-index:2}
+.himg{display:block;width:min(70%,300px);aspect-ratio:1;object-fit:contain;margin:6px auto 0}
+.sb{padding:6px 20px 0}
+.sb h3{font-size:22px;font-weight:700;line-height:1.25;margin:2px 0 0;letter-spacing:-.01em}
+.sb .en{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pp{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.pp .price{font-size:28px}
+.saving{margin-top:12px;background:#eefaf3;border-radius:14px;padding:12px 14px;font-size:14.5px}
+.saving b{color:var(--save)}
+.saving small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.kv{margin:14px 0 0;background:var(--bg);border-radius:14px;padding:0 14px}
+.kv div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;padding:11px 0;font-size:14.5px}
+.kv div+div{border-top:1px solid var(--line)}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.qa span{font-size:12.5px;background:var(--bg);border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.qa span::before{content:"✓ ";color:var(--save);font-weight:700}
+.foot{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(0,0,0,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center}
+.foot .stp{height:48px}
+.foot .stp button{width:44px;height:48px}
+.foot .ink{flex:1}
+.share{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.share.on{display:flex}
+.share img{max-width:min(90vw,400px);max-height:62vh;border-radius:16px;background:#fff;-webkit-touch-callout:default}
+.share p{color:#fff;margin:0;font-size:15px;text-align:center}
+.share .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.share .acts button{border:0;height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;background:#fff;color:var(--ink)}
+.share .acts .gh{background:rgba(255,255,255,.16);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(29,29,31,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.sheet,.toast,.mask{transition:none}}
+.locked>:not(#gate){display:none!important}
+#gate{display:none;min-height:100vh;padding:22vh 32px 40px;text-align:center;background:linear-gradient(165deg,#cdeedb 0%,#e6f6ec 45%,var(--bg) 100%)}
+.locked #gate{display:block}
+#gate h1{font-size:24px;margin:0 0 10px}
+#gate p{color:var(--mute);font-size:15px;margin:0 0 26px;line-height:1.6}
+#gate form{display:flex;gap:10px;max-width:300px;margin:0 auto}
+#gate input{flex:1;min-width:0;font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid #d2d2d7;border-radius:14px;background:#fff}
+#gate button{font:inherit;font-size:16px;font-weight:600;padding:0 20px;border:0;border-radius:14px;background:var(--wx);color:#fff}
+#gate .err{color:#d70015;font-size:14px;margin-top:14px;min-height:1em}
+</style>
+</head>
+<body class="locked">
+<div id="gate"><h1>朋友之间的私人清单</h1><p>请向转你链接的朋友要口令</p>
+  <form id="gf"><input id="gi" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="口令"><button type="submit">进入</button></form><p class="err" id="ge" role="alert"></p></div>
+<script>
+(() => {
+  const H = 1058768108; /* 口令的哈希，换口令时一起换 */
+  const h = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { x ^= b; x = Math.imul(x, 0x01000193) >>> 0; } return x; };
+  const open = () => document.body.classList.remove("locked");
+  try { if (localStorage.getItem("sp-gate") === String(H)) open(); } catch (e) {}
+  document.getElementById("gf").addEventListener("submit", e => {
+    e.preventDefault();
+    if (h(document.getElementById("gi").value.trim()) === H) { try { localStorage.setItem("sp-gate", String(H)); } catch (x) {} open(); window.scrollTo(0, 0); }
+    else document.getElementById("ge").textContent = "口令不对，请再问一下朋友";
+  });
+})();
+</script>
+<div class="wrap">
+  <header class="top">
+    <div class="hero">
+      <div class="hcopy">
+        <span class="ship">1 月中旬前寄出</span>
+        <h1>美国保健品<br>常备清单</h1>
+        <p class="hsub">朋友们常问的几款<br><span>GNC · Costco · 山姆</span></p>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <span><img src="img/fish-omega-official.jpg" alt=""></span>
+        <span><img src="img/megamen-official.jpg" alt=""></span>
+        <span><img src="img/b12-official.jpg" alt=""></span>
+      </div>
+    </div>
+    <div class="vals">
+      <div><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>官网原价</b><p>美国官网标价<br>一分不加</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>不另收费</b><p>不收运费<br>不收手续费</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>原装正品</b><p>整瓶未拆封<br>英文原标签</p></div>
+    </div>
+    <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。价格、付款、收货都在微信里说。</p></div>
+    <ol class="how">
+      <li><i>1</i><span>清单里有的：点 <em>＋</em></span></li>
+      <li><i>2</i><span>清单里没有的：<a href="#req" class="go">写下想要的 ›</a></span></li>
+      <li><i>3</i><span>点 <em class="g">发清单</em>，把清单图发给转你链接的朋友</span></li>
+      <li class="howtip">价格、付款、收货都在微信里说，网页上不用付钱</li>
+    </ol>
+  </header>
+  <h2 class="lead">常问的几款</h2>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜成分、品牌或英文名" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
+  <p class="qcount" id="qcount" hidden></p>
+  <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
+  <div class="menu">
+    <nav class="tabs" id="tabs" aria-label="分类"></nav>
+    <main id="list"></main>
+  </div>
+
+  <section class="req" id="req">
+    <h2>清单里没有？</h2>
+    <div class="list reqbox">
+      <p>Costco、山姆、GNC、Walgreens、Target 等美国能买到的保健品，也可以写下来，同样按官网价。</p>
+      <textarea id="reqTxt" rows="3" placeholder="写品牌和产品名，一行一个&#10;例如：Kirkland 鱼油 400 粒 × 2"></textarea>
+      <p class="tip">写好后点底部“发清单”，会一起放进清单图里。也可以直接把商品截图发到微信。</p>
+    </div>
+  </section>
+
+  <p class="fine">页面只标美国官网价，人民币价格按当天汇率在微信里说。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
+  
+</div>
+
+<div class="bar"><div class="in"><div class="bsum" id="bsum"></div><button type="button" class="wx off" id="send">发清单</button></div></div>
+
+<div class="mask" id="mask"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="产品详情"></section>
+<div class="share" id="share" role="dialog" aria-modal="true" aria-label="清单图片">
+  <img id="shareImg" alt="清单图片">
+  <p>长按图片 → 发送给朋友</p>
+  <div class="acts"><button type="button" id="copyImg">复制图片</button><button type="button" id="copyTxt">复制文字</button><button type="button" class="gh" id="closeShare">关闭</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const FX = 7.1, SHIP_LB = 6, CLEAR = 1, TAX = 0.13;
+/* usd: 官网价（null = 询价）；fn: 一句话功能；lb: 估重（磅）；stock: 内部参考，页面不显示 */
+const P = [
+  {id:"megamen",cat:"男士",bl:"GNC",name:"GNC 男士运动复合维生素",en:"GNC Mega Men Sport Multivitamin",spec:"90 粒 · 45 天量",fn:"男士多维，支持运动表现和肌肉功能",usd:34.99,lb:0.5,stock:5,img:"img/megamen-official.jpg",for:"运动、健身的男士",use:"每天 2 粒，随餐",what:"包装写明：男士运动型复合维生素，支持运动表现、肌肉功能、抗氧化。缓释配方。",q:["缓释配方"]},
+  {id:"maca",cat:"男士",bl:"GNC",name:"GNC 男士玛卡",en:"GNC Men's Maca Man",spec:"60 粒素食片 · 20 天量",fn:"玛卡 900mg + 精氨酸 1000mg",usd:36.99,lb:0.3,stock:1,img:"img/maca-official.jpg",for:"成年男士",use:"按瓶身说明，每天 3 粒",what:"包装写明：男士配方，每份含 900mg 玛卡根、1000mg 精氨酸。",q:["素食片","无麸质"]},
+  {id:"women-active",cat:"女士",bl:"GNC",name:"GNC 女士复合维生素 · 活力款",en:"GNC Women's Ultra Mega Active",spec:"90 粒 · 45 天量",fn:"活力女士多维，支持能量、骨骼和免疫",usd:34.99,lb:0.5,stock:4,img:"img/women-active-official.jpg",for:"爱运动、生活忙碌的女士",use:"每天 2 粒，随餐",what:"官网写明：专为活跃女性设计，支持运动后恢复、骨骼健康、能量生成和免疫功能。盒上标注：新包装，配方不变。",q:["缓释配方","新包装，配方不变"]},
+  {id:"women-active-180",cat:"女士",bl:"GNC",name:"GNC 女士复合维生素 · 活力款 · 大盒",en:"GNC Women's Active Multivitamin",spec:"180 粒 · 90 天量",fn:"活力女士多维，大盒装吃 3 个月",usd:47.99,lb:0.8,stock:1,img:"img/women-active-180-official.jpg",for:"爱运动、生活忙碌的女士",use:"每天 2 粒，随餐",what:"包装写明：女士多维配方，补充营养，支持肌肉和骨骼健康，帮助补给和恢复。缓释配方。盒上标注：新包装，配方不变。",q:["缓释配方","新包装，配方不变"]},
+  {id:"women-diabetic",cat:"女士",bl:"GNC",name:"GNC 女士复合维生素 · 代谢款",en:"GNC Women's Multivitamin Diabetic Support",spec:"90 粒 · 45 天量",fn:"女士多维，支持糖代谢和循环",usd:34.99,lb:0.5,stock:1,img:"img/women-diabetic-official.jpg",for:"关注代谢健康的女士",use:"每天 2 粒，随餐",what:"包装写明：支持葡萄糖代谢、血液循环和眼睛健康。是营养补充，不能代替药物。",q:["缓释配方"]},
+  {id:"mm-women",cat:"女士",bl:"Member's Mark · 山姆",name:"Member's Mark 进阶女士复合维生素",en:"Member's Mark Advanced Women's Multivitamin",spec:"275 片 · 每天 1 片",fn:"女士多维，一天一片，一瓶吃大半年",usd:13.34,lb:0.8,stock:1,img:"img/mm-women-official.jpg",for:"想长期吃的女士",use:"每天 1 片",what:"包装写明：含 29 种维生素、矿物质和草本成分；含圣洁莓，支持荷尔蒙和情绪平衡；可能有助于头发、皮肤和指甲健康。",q:["山姆自有品牌","一瓶 275 片"]},
+  {id:"fish-joint",cat:"鱼油",bl:"GNC",name:"GNC 三倍浓度鱼油 + 关节",en:"GNC Triple Strength Fish Oil Plus Joint",spec:"60 粒 · 30 天量",fn:"高浓度鱼油，加关节支持成分",usd:34.99,lb:0.45,stock:1,img:"img/fish-joint-official.jpg",for:"关注关节健康的成年人",use:"每天 2 粒，随餐",what:"包装写明：每份 1000mg EPA/DHA，另加关节支持成分。",q:["三倍浓度 Omega-3"]},
+  {id:"fish-resv",cat:"鱼油",bl:"GNC",name:"GNC 三倍浓度鱼油 + 白藜芦醇",en:"GNC Triple Strength Fish Oil Plus Resveratrol",spec:"60 粒 · 60 天量",fn:"每天 1 粒，鱼油 + 125mg 白藜芦醇",usd:null,lb:0.45,stock:2,img:"img/fish-resv-official.jpg",for:"成年人",use:"每天 1 粒，随餐",what:"包装写明：每份含 600mg Omega-3 脂肪酸，加 125mg 反式白藜芦醇（葡萄皮里的抗氧化成分）。",q:["三倍浓度 Omega-3"]},
+  {id:"fish-omega",cat:"鱼油",bl:"GNC",name:"GNC 三倍浓度鱼油 Ultra",en:"GNC Omega Triple Strength Fish Oil Ultra",spec:"30 粒 · 30 天量",fn:"每天 1 粒，1000mg EPA+DHA",usd:24.99,lb:0.3,stock:1,img:"img/fish-omega-official.jpg",for:"成年人",use:"每天 1 粒，随餐",what:"包装写明：每粒 1000mg EPA & DHA（1250mg 鱼油），支持心脏、大脑、皮肤和整体健康；阿拉斯加深海鱼油。",q:["IFOS 第三方检测","MSC 可持续渔业认证"]},
+  {id:"fish-omega-210",cat:"鱼油",bl:"GNC",name:"GNC 三倍浓度鱼油 Ultra · 大瓶",en:"GNC Omega Triple Strength Fish Oil Ultra",spec:"210 粒 · 210 天量",fn:"每天 1 粒，一瓶吃 7 个月",usd:79.99,lb:1.2,stock:1,img:"img/fish-omega-official.jpg",for:"成年人，想长期吃的家庭",use:"每天 1 粒，随餐",what:"包装写明：每粒 1000mg EPA & DHA（1250mg 鱼油），支持心脏、大脑、皮肤和整体健康；阿拉斯加深海鱼油；新包装更好吞咽，无鱼腥味。",q:["IFOS 第三方检测","MSC 可持续渔业认证","一瓶 210 天量"]},
+  {id:"krill",cat:"鱼油",bl:"Herbalife 賀寶芙",name:"Herbalife 南极磷虾油胶囊",en:"Herbalife Krill Shield / Tri-Shield",spec:"30 粒 · 繁体中文版包装",fn:"南极磷虾油，Omega-3",usd:null,lb:0.2,stock:1,img:"img/krill-official.jpg",for:"成年人",use:"按包装说明",what:"包装写明：南极磷虾油胶囊，营养补充食品，含来自磷虾油的 Omega-3 脂肪酸。",q:["Herbalife 出品"]},
+  {id:"coq200",cat:"心脏",bl:"Walgreens",name:"Walgreens 辅酶 Q10 200mg",en:"Walgreens CoQ-10 200 mg per serving",spec:"180 粒软胶囊",fn:"每份 200mg，支持心脏健康",usd:null,lb:0.6,stock:1,img:"img/coq200-official.jpg",for:"关注心脏健康的成年人",use:"按瓶身说明，每份 200mg",what:"包装写明：每份 200mg 辅酶 Q10，可能有助于维持心脏健康。",q:["Walgreens 自有品牌","大瓶 180 粒"]},
+  {id:"coq100-180",cat:"心脏",bl:"Walgreens",name:"Walgreens 辅酶 Q10 100mg",en:"Walgreens CoQ-10 100 mg",spec:"180 粒软胶囊 · 半年量",fn:"每天 1 粒，支持心血管健康",usd:56.99,lb:0.5,stock:1,img:"img/coq100-180-official.jpg",for:"关注心血管健康的成年人",use:"每天 1 粒",what:"包装写明：每份 100mg 辅酶 Q10，可能有助于心血管健康。",q:["Walgreens 自有品牌","一瓶 180 天量"]},
+  {id:"coq100-90",cat:"心脏",bl:"Walgreens",name:"Walgreens 辅酶 Q10 100mg",en:"Walgreens CoQ-10 100 mg",spec:"90 粒软胶囊 · 3 个月量",fn:"每天 1 粒，支持心脏健康",usd:39.99,lb:0.35,stock:1,img:"img/coq100-90-official.jpg",for:"关注心脏健康的成年人",use:"每天 1 粒",what:"包装写明：每份 100mg 辅酶 Q10，可能有助于维持心脏健康。",q:["Walgreens 自有品牌"]},
+  {id:"mel3",cat:"睡眠",bl:"GNC",name:"GNC 褪黑素 3mg",en:"GNC Melatonin 3 mg",spec:"60 片 · 60 天量",fn:"缓释褪黑素，支持安稳睡眠",usd:16.99,lb:0.2,stock:1,img:"img/mel3-official.jpg",for:"成年人",use:"睡前 1 片",what:"包装写明：缓释配方，支持安稳睡眠。",q:["缓释配方"]},
+  {id:"mel5",cat:"睡眠",bl:"GNC",name:"GNC 褪黑素 5mg",en:"GNC Melatonin 5 mg",spec:"60 片 · 60 天量",fn:"素食褪黑素片，支持安稳睡眠",usd:19.99,lb:0.2,stock:1,img:"img/mel5-official.jpg",for:"成年人",use:"睡前 1 片",what:"官网写明：素食片，支持安稳睡眠。孕妇、哺乳期和儿童不建议。",q:["素食片"]},
+  {id:"eq-oneday",cat:"孕期",bl:"Equate · 沃尔玛",name:"Equate 孕期每日一粒",en:"Equate One Daily Prenatal",spec:"60 粒 · 2 个月量",fn:"一天一粒，含叶酸、DHA 和铁",usd:15.58,lb:0.4,stock:2,img:"img/eq-oneday-official.jpg",for:"备孕、孕期、哺乳期",use:"每天 1 粒软胶囊",what:"包装写明：含叶酸、DHA 和铁；对标 One A Day 女士孕期款；不含人工合成色素。",q:["沃尔玛自有品牌","无人工合成色素"]},
+  {id:"eq-prenatal",cat:"孕期",bl:"Equate · 沃尔玛",name:"Equate 孕期维生素（叶酸 + DHA）",en:"Equate Prenatal Folic Acid + DHA",spec:"100 粒软胶囊",fn:"孕期复合维生素，叶酸 + DHA",usd:14.88,lb:0.5,stock:4,img:"img/eq-prenatal-official.jpg",for:"备孕、孕期、哺乳期",use:"每天 1 粒软胶囊",what:"包装写明：孕期营养复合维生素，支持宝宝大脑、眼睛和神经系统发育。",q:["沃尔玛自有品牌"]},
+  {id:"upup-prenatal",cat:"孕期",bl:"up&up · Target",name:"up&up 孕期复合维生素组合装",en:"up&up Prenatal Daily Multivitamin Combo",spec:"30 粒软胶囊 + 30 片胆碱",fn:"孕期多维 + 胆碱 110mg，每天各 1 粒",usd:9.99,lb:0.35,stock:1,img:"img/upup-prenatal-official.jpg",for:"备孕、孕期、哺乳期",use:"每天 1 粒软胶囊 + 1 片胆碱片",what:"包装写明：完整孕期复合维生素加 110mg 胆碱，可能有助于宝宝认知和视力发育、健康孕期和骨骼健康。",q:["Target 自有品牌","包装标注成分经认证"]},
+  {id:"lutein",cat:"眼睛",bl:"trunature",name:"trunature 叶黄素 + 玉米黄质",en:"trunature Vision Complex Lutein & Zeaxanthin",spec:"140 粒软胶囊 · 140 天量",fn:"25mg 叶黄素 + 5mg 玉米黄质，护眼",usd:24.99,lb:0.4,stock:1,img:"img/lutein-official.jpg",for:"常看手机电脑、关注视力的成年人",use:"每天 1 粒，随餐",what:"包装写明：每粒 25mg 叶黄素 + 5mg 玉米黄质（5:1，接近人眼天然比例），可能有助于视力健康，帮助过滤电子屏幕和灯光的蓝光。",q:["USP 认证标志","一瓶 140 粒"]},
+  {id:"wg-eye",cat:"眼睛",bl:"Walgreens",name:"Walgreens 护眼片（含叶黄素）",en:"Walgreens Eye Health Ocutabs with Lutein",spec:"120 片",fn:"叶黄素 2mg + 维生素 A、C、E",usd:14.99,lb:0.3,stock:1,img:"img/wg-eye-official.jpg",for:"关注视力的成年人、中老年人",use:"按包装说明",what:"包装写明：含叶黄素 2mg 和维生素 A、C、E，可能有助于维持视力健康。对标博士伦 Ocuvite 叶黄素款。",q:["Walgreens 自有品牌"]},
+  {id:"kroger-eye",cat:"眼睛",bl:"Kroger",name:"Kroger 护眼 + 叶黄素",en:"Kroger Eye Health & Lutein",spec:"120 片",fn:"护眼维生素矿物质 + 叶黄素",usd:12.99,lb:0.3,stock:1,img:"img/kroger-eye-official.jpg",for:"关注视力的成年人、中老年人",use:"按包装说明",what:"包装写明：护眼维生素和矿物质补充剂，含叶黄素。对标博士伦 Ocuvite 叶黄素款。",q:["Kroger 自有品牌"]},
+  {id:"calcium",cat:"骨骼",bl:"Walgreens",name:"Walgreens 钙 + 维生素 D",en:"Walgreens Calcium with Vitamin D",spec:"200 片",fn:"每片钙 600mg + 维生素 D 400IU",usd:14.99,lb:0.7,stock:1,img:"img/calcium-official.jpg",for:"需要补钙的成年人、中老年人",use:"按瓶身说明，随餐",what:"包装写明：每份含钙 600mg、维生素 D 10mcg（400IU），可能有助于维持骨骼强健。",q:["Walgreens 自有品牌"]},
+  {id:"topcare-cal",cat:"骨骼",bl:"TopCare",name:"TopCare 钙 + 维生素 D3",en:"TopCare Calcium 600 mg with Vitamin D3",spec:"大瓶装",fn:"每片钙 600mg + D3 800IU",usd:null,lb:1,stock:1,img:"img/topcare-cal-official.jpg",for:"需要补钙的成年人、中老年人",use:"按瓶身说明，随餐",what:"包装写明：每份含钙 600mg、维生素 D3 20mcg（800IU），帮助骨骼强健，D3 有助于钙吸收。对标钙尔奇 Caltrate 600+D3。",q:["美国超市自有品牌"]},
+  {id:"kids-probiotic",cat:"儿童",bl:"Walgreens free+pure",name:"Walgreens 儿童益生菌咀嚼片",en:"Walgreens free+pure Children's Probiotic Chewables",spec:"30 片 · 葡萄味",fn:"每天 1 片，支持消化和免疫",usd:22.99,lb:0.15,stock:1,img:"img/kids-probiotic-official.jpg",for:"儿童",use:"每天 1 片，嚼服",what:"包装写明：嗜酸乳杆菌 + 鼠李糖乳杆菌 GG，支持消化和免疫健康。对标 Culturelle 儿童益生菌咀嚼片。",q:["无人工香料","无合成色素","无麸质","非转基因"]},
+  {id:"mega-teen",cat:"儿童",bl:"GNC milestones",name:"GNC 青少年复合维生素 Mega Teen",en:"GNC Milestones Mega Teen Multivitamin",spec:"90 片",fn:"青少年多维，适合成长期",usd:null,lb:0.4,stock:1,img:"img/mega-teen-official.jpg",for:"青少年",use:"按瓶身说明",what:"GNC 成长系列（milestones）的青少年复合维生素片。",q:["GNC 成长系列"]},
+  {id:"b12",cat:"维生素",bl:"Member's Mark · 山姆",name:"Member's Mark 维生素 B12 5000mcg",en:"Member's Mark Vitamin B12 5000 mcg Quick Dissolve",spec:"300 片 · 每天 1 片 · 樱桃味",fn:"甲钴胺 B12，舌下速溶，一瓶吃 10 个月",usd:18.98,lb:0.3,stock:1,img:"img/b12-official.jpg",for:"常感疲劳、素食、中老年人",use:"每天 1 片，含在舌下约 30 秒溶化后吞下",what:"包装写明：每片 5000mcg 维生素 B12，甲钴胺形式吸收更好；可能有助于能量、神经系统和心血管健康。",q:["山姆自有品牌","USP 认证标志","一瓶 300 片"]},
+  {id:"probiotic",cat:"肠道",bl:"Walgreens",name:"Walgreens 超级益生菌",en:"Walgreens Super Probiotic",spec:"30 粒 · 每天 1 粒",fn:"每粒 200 亿活菌，3 种菌株",usd:19.99,lb:0.15,stock:1,img:"img/probiotic-official.jpg",for:"想调理肠道的成年人",use:"每天 1 粒",what:"包装写明：嗜酸乳杆菌、乳双歧杆菌、两歧双歧杆菌，每粒 200 亿活性菌，帮助维持肠道有益菌平衡。",q:["Walgreens 自有品牌"]}
+];
+const CATS = [...new Set(P.map(p => p.cat))];
+const CT = {"男士":"男士","女士":"女士","鱼油":"鱼油","心脏":"辅酶 Q10","睡眠":"睡眠","孕期":"孕期","眼睛":"护眼","骨骼":"补钙","肠道":"益生菌","儿童":"儿童","维生素":"维生素"};
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = id => P.find(p => p.id === id);
+const BRAND = [["GNC","GNC 健安喜，1935 年创立于美国匹兹堡的营养品牌。"],["Walgreens","Walgreens 沃尔格林，1901 年创立于芝加哥，美国最大的连锁药店之一。"],["Equate","沃尔玛的自有健康品牌。"],["Member's Mark","山姆会员店的自有品牌，山姆属于沃尔玛集团。"],["up&up","美国连锁百货 Target（塔吉特）的自有品牌。"],["Kroger","Kroger 是美国最大的连锁超市之一，这是它的自有品牌。"],["TopCare","美国多家连锁超市共用的自有健康品牌。"],["trunature","在美国 Costco（好市多）销售的营养补充品牌。"],["Herbalife","Herbalife 賀寶芙，1980 年创立于美国洛杉矶的营养品公司。"]];
+const brandOf = p => (BRAND.find(([k]) => p.bl.startsWith(k)) || [])[1];
+const cny = p => p.usd == null ? null : Math.round(p.usd * FX);
+const fee = p => { if (p.usd == null) return null; const ship = p.lb * SHIP_LB * FX, clr = CLEAR * FX, tax = p.usd * FX * TAX; return {ship, clr, tax, all: Math.round(ship + clr + tax)}; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cart = {}, pick = 1, lastText = "", lastBlob = null;
+try { cart = JSON.parse(localStorage.getItem("sp-cart") || "{}") || {}; } catch (e) {}
+for (const k of Object.keys(cart)) if (!byId(k)) delete cart[k];
+let req = ""; try { req = localStorage.getItem("sp-req") || ""; } catch (e) {}
+const reqLines = () => req.split("\n").map(s => s.trim()).filter(Boolean);
+const save = () => { try { localStorage.setItem("sp-cart", JSON.stringify(cart)); localStorage.setItem("sp-req", req); } catch (e) {} };
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
+
+const priceHTML = p => p.usd == null
+  ? `<p class="price ask">微信问</p><p class="usd">价格核对中</p>`
+  : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网价</p>`;
+const ctlHTML = p => { const q = cart[p.id] || 0; return q
+  ? `<div class="stp"><button type="button" data-d="-1" data-id="${p.id}" aria-label="减少">−</button><output>${q}</output><button type="button" data-d="1" data-id="${p.id}" aria-label="增加">+</button></div>`
+  : `<button type="button" class="plus" data-d="1" data-id="${p.id}" aria-label="加入 ${esc(p.name)}">+</button>`; };
+
+const NO = {}; { let k = 0; for (const c of CATS) for (const p of P) if (p.cat === c) NO[p.id] = ++k; }
+function render() {
+  $("#tabs").innerHTML = CATS.map((c, i) => `<button type="button" data-g="${i}" aria-current="${i === 0}">${esc(CT[c])}</button>`).join("");
+  $("#list").innerHTML = CATS.map((c, i) => { const ps = P.filter(p => p.cat === c); return `<section class="grp" id="g${i}" data-g="${i}"><h2>${esc(CT[c])}<span>${ps.length} 款</span></h2><div class="list">${ps.map(p => `
+    <article class="item" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(p.name)}">
+      <div class="pic"><img src="${esc(p.img)}" alt="" loading="lazy"></div>
+      <div><h3><span class="no">${NO[p.id]}</span>${esc(p.name)}</h3><p class="en2">${esc(p.en)}</p><p class="fn">${esc(p.fn)}</p><p class="spec">${esc(p.spec)}</p>
+        <div class="buy" data-buy="${p.id}"><div>${priceHTML(p)}</div>${ctlHTML(p)}</div></div>
+    </article>`).join("")}</div></section>`; }).join("");
+}
+function updRow(id) { const el = document.querySelector(`[data-buy="${id}"]`); if (el) el.lastElementChild.outerHTML = ctlHTML(byId(id)); }
+function bar() {
+  let n = 0;
+  for (const p of P) n += cart[p.id] || 0;
+  const r = reqLines().length;
+  $("#bsum").innerHTML = n ? `已选 <b class="num">${n}</b> 件${r ? ` + 想要 ${r} 样` : ""}<br>价格微信确认`
+    : r ? `想要 <b class="num">${r}</b> 样<br>价格微信确认` : "还没选<br>点 + 或写下想要的";
+  $("#send").classList.toggle("off", !n && !r);
+  save();
+}
+function setQty(id, q) {
+  const p = byId(id);
+  q = Math.max(0, Math.min(99, q));
+  if (q) cart[id] = q; else delete cart[id];
+  updRow(id); bar();
+}
+
+function openSheet(id) {
+  const p = byId(id), f = fee(p), inCart = cart[id] || 0;
+  pick = Math.max(1, inCart || 1);
+  $("#sheet").innerHTML = `<div class="grab"></div><button type="button" class="x" id="x" aria-label="关闭">✕</button>
+    <img class="himg" src="${esc(p.img)}" alt="${esc(p.name)}">
+    <div class="sb">
+      <p class="bd">${NO[p.id]} 号 · ${esc(p.bl)}</p><h3>${esc(p.name)}</h3><p class="en">${esc(p.en)} · ${esc(p.spec)}</p>
+      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">官网价核对中</p>` : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网价 · 人民币价格微信里说</p>`}</div>
+      <dl class="kv"><div><dt>包装说明</dt><dd>${esc(p.what)}</dd></div><div><dt>适合</dt><dd>${esc(p.for)}</dd></div><div><dt>吃法</dt><dd>${esc(p.use)}</dd></div>${brandOf(p) ? `<div><dt>品牌</dt><dd>${esc(brandOf(p))}</dd></div>` : ""}</dl>
+      <div class="qa">${p.q.concat(["美国原装未拆封"]).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    </div>
+    <div class="foot"><div class="stp"><button type="button" data-step="-1" aria-label="减少">−</button><output id="pick">${pick}</output><button type="button" data-step="1" aria-label="增加">+</button></div><button type="button" class="ink" id="want">${inCart ? "更新数量" : "加入清单"}</button></div>`;
+  $("#sheet").dataset.id = id; $("#sheet").scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#mask").classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeSheet() { $("#sheet").classList.remove("on"); $("#mask").classList.remove("on"); document.body.style.overflow = ""; }
+
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+function wrapText(ctx, s, max) { const out = []; let line = ""; for (const ch of s) { if (ctx.measureText(line + ch).width > max && line) { out.push(line); line = ch; } else line += ch; } if (line) out.push(line); return out; }
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); }
+async function makeCard(items, extra = []) {
+  const W = 750, PAD = 40, ROW = 220, head = 140, footH = items.length ? 120 : 20, LH = 44;
+  const F = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  const c = document.createElement("canvas"), ctx = c.getContext("2d");
+  ctx.font = `30px ${F}`;
+  const exLines = extra.flatMap(s => wrapText(ctx, "· " + s, W - PAD * 2));
+  const exH = extra.length ? 90 + exLines.length * LH + 20 : 0;
+  c.width = W; c.height = head + items.length * ROW + footH + exH;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, c.height);
+  ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.fillText("我想要这些", PAD, 88);
+  let y = head, total = 0, ask = false, n = 0;
+  for (const [p, q] of items) {
+    n += q;
+    const im = await loadImg(p.img);
+    ctx.fillStyle = "#f5f5f7"; rr(ctx, PAD, y, 180, 180, 24);
+    if (im) { const s = Math.min(160 / im.width, 160 / im.height), w = im.width * s, h = im.height * s; ctx.drawImage(im, PAD + 90 - w / 2, y + 90 - h / 2, w, h); }
+    const x = PAD + 210, mw = W - x - PAD;
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `600 32px ${F}`;
+    const lines = wrapText(ctx, NO[p.id] + " 号  " + p.name, mw).slice(0, 2); lines.forEach((l, i) => ctx.fillText(l, x, y + 42 + i * 42));
+    ctx.fillStyle = "#6e6e73"; ctx.font = `24px ${F}`; ctx.fillText(wrapText(ctx, p.spec, mw)[0], x, y + 42 + lines.length * 42 + 4);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `600 32px ${F}`; ctx.fillText("× " + q, x, y + 168);
+    ctx.textAlign = "right"; ctx.font = `bold 34px ${F}`;
+    ctx.fillText(p.usd == null ? "待问价" : "官网 $" + p.usd.toFixed(2), W - PAD, y + 168);
+    ctx.textAlign = "left";
+    y += ROW;
+    ctx.fillStyle = "#e5e5ea"; ctx.fillRect(PAD, y - 20, W - PAD * 2, 2);
+  }
+  if (items.length) {
+    ctx.fillStyle = "#6e6e73"; ctx.font = `30px ${F}`; ctx.fillText(`共 ${n} 件`, PAD, y + 56);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.textAlign = "right"; ctx.fillText("价格微信确认", W - PAD, y + 60); ctx.textAlign = "left";
+    y += footH;
+  }
+  if (extra.length) {
+    ctx.fillStyle = "#f5f5f7"; rr(ctx, PAD - 16, y, W - (PAD - 16) * 2, exH - 20, 24);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（价格微信确认）", PAD + 4, y + 56);
+    ctx.font = `30px ${F}`; exLines.forEach((l, i) => ctx.fillText(l, PAD + 4, y + 110 + i * LH));
+  }
+  lastText = "我想要这些：\n" + items.map(([p, q]) => `· ${NO[p.id]} 号 ${p.name}（${p.spec}）× ${q}${p.usd == null ? "，待问价" : `，官网 $${p.usd.toFixed(2)}`}`).join("\n")
+    + (items.length ? `\n共 ${n} 件，价格微信确认` : "")
+    + (extra.length ? `\n另外想要（价格微信确认）：\n` + extra.map(s => "· " + s).join("\n") : "");
+  $("#shareImg").src = c.toDataURL("image/png");
+  lastBlob = await new Promise(r => c.toBlob(r, "image/png"));
+  $("#copyImg").style.display = (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) ? "" : "none";
+  $("#share").classList.add("on");
+}
+
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { document.getElementById("g" + b.dataset.g).scrollIntoView(); document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-current", x === b)); } });
+const io = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { const g = en.target.dataset.g; document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.g === g; b.setAttribute("aria-current", on); if (on) { const t = $("#tabs"); if (b.offsetTop < t.scrollTop || b.offsetTop + b.offsetHeight > t.scrollTop + t.clientHeight) t.scrollTop = b.offsetTop - t.clientHeight / 3; } }); } }, {rootMargin: "0px 0px -70% 0px"});
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("[data-d]");
+  if (b) { const id = b.dataset.id, before = cart[id] || 0; setQty(id, before + Number(b.dataset.d)); if (!before && cart[id]) toast("已加入清单"); return; }
+  if (e.target.closest(".stp")) return;
+  const it = e.target.closest("[data-open]"); if (it) openSheet(it.dataset.open);
+});
+$("#list").addEventListener("keydown", e => { const it = e.target.closest("[data-open]"); if (it && e.target === it && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet(it.dataset.open); } });
+$("#sheet").addEventListener("click", e => {
+  if (e.target.closest("#x")) return closeSheet();
+  const p = byId($("#sheet").dataset.id);
+  const s = e.target.closest("[data-step]");
+  if (s) { pick = Math.max(1, Math.min(99, pick + Number(s.dataset.step))); $("#pick").textContent = pick; return; }
+  if (e.target.closest("#want")) { setQty(p.id, pick); closeSheet(); toast("已加入清单，可以继续选"); }
+});
+$("#mask").addEventListener("click", closeSheet);
+$("#send").addEventListener("click", () => { const items = P.filter(p => cart[p.id]).map(p => [p, cart[p.id]]); if (!items.length && !reqLines().length) { toast("先点 + 选产品，或写下想要的"); return; } makeCard(items, reqLines()); });
+const norm = s => String(s).toLowerCase().replace(/[\s\-·・,，、/()（）]+/g, "");
+const HAY = {}; for (const p of P) HAY[p.id] = norm([NO[p.id] + "号", p.name, p.en, p.bl, p.fn, p.spec, p.what, p.for, CT[p.cat], p.cat].join(" "));
+function search(raw) {
+  const q = norm(raw);
+  document.body.classList.toggle("searching", !!q);
+  $("#qx").hidden = !raw;
+  let hit = 0;
+  document.querySelectorAll(".item").forEach(el => { const ok = !q || HAY[el.dataset.open].includes(q); el.classList.toggle("hide", !ok); if (ok) hit++; });
+  document.querySelectorAll(".grp").forEach(g => g.classList.toggle("hide", !g.querySelector(".item:not(.hide)")));
+  $("#qcount").hidden = !q || !hit; $("#qcount").textContent = `找到 ${hit} 款`;
+  $("#none").hidden = !q || !!hit; $("#nq").textContent = $("#nq2").textContent = raw.trim();
+}
+$("#q").addEventListener("input", e => search(e.target.value));
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+$("#qx").addEventListener("click", () => { $("#q").value = ""; search(""); $("#q").focus(); });
+$("#toReq").addEventListener("click", () => {
+  const t = $("#q").value.trim(); if (!t) return;
+  if (!reqLines().includes(t)) { req = (req.trim() ? req.trim() + "\n" : "") + t; $("#reqTxt").value = req; bar(); }
+  $("#q").value = ""; search(""); $("#req").scrollIntoView(); toast("已加到想要的");
+});
+$("#reqTxt").value = req;
+$("#reqTxt").addEventListener("input", e => { req = e.target.value; bar(); });
+$("#closeShare").addEventListener("click", () => $("#share").classList.remove("on"));
+$("#copyTxt").addEventListener("click", async () => { try { await navigator.clipboard.writeText(lastText); toast("文字已复制，去微信粘贴"); } catch (e) { toast("复制没成功，请长按图片发送"); } });
+$("#copyImg").addEventListener("click", async () => { try { await navigator.clipboard.write([new ClipboardItem({"image/png": lastBlob})]); toast("图片已复制，去微信粘贴"); } catch (e) { toast("不支持复制图片，请长按图片发送"); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); $("#share").classList.remove("on"); } });
+
+render(); bar();
+document.querySelectorAll(".grp").forEach(g => io.observe(g));
+}
+</script>
+</body>
+</html>
