@@ -152,6 +152,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 #gate form{display:flex;gap:10px;max-width:300px;margin:0 auto}
 #gate input{flex:1;min-width:0;font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid #d2d2d7;border-radius:14px;background:#fff}
 #gate button{font:inherit;font-size:16px;font-weight:600;padding:0 20px;border:0;border-radius:14px;background:var(--wx);color:#fff}
+.loading{background:#fff;border-radius:18px;padding:22px 18px;color:#3a3a3c;font-size:15px;line-height:1.8;text-align:center;margin:0}
 #gate .err{color:#d70015;font-size:14px;margin-top:14px;min-height:1em}
 </style>
 </head>
@@ -204,7 +205,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
   <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
   <div class="menu">
     <nav class="tabs" id="tabs" aria-label="分类"></nav>
-    <main id="list"></main>
+    <main id="list"><p class="loading">产品正在加载……<br>一直是空的？点右上角「···」→「刷新」再试一次，<br>或者直接问转你链接的朋友要清单图片。</p></main>
   </div>
 
   <section class="req" id="req">
