@@ -174,7 +174,12 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 .kit.big .kimgs{grid-column:2;grid-row:1/4;align-self:center;margin:0}
 .kit.big .kimgs img{width:60px;height:72px}
 .kit.big .kt{font-size:21px}.kit.big .kfoot{grid-column:1/-1}
-.searching .kits,.searching .howbar{display:none}
+.searching .kits,.searching .howbar,.searching .trackbar{display:none}
+.trackbar{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;border:0;text-align:left;background:#fff;border-radius:14px;padding:11px 14px;font-size:14.5px;color:var(--ink2)}
+.trackbar svg{flex:none;width:20px;height:20px;stroke:var(--save);fill:none;stroke-width:1.8;stroke-linejoin:round}.trackbar span{flex:1}.trackbar b{color:var(--ink)}.trackbar i{font-style:normal;color:var(--mute);font-size:18px}
+.tform{display:flex;gap:8px;margin-top:16px}.tform input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}.tform input:focus{outline:none;border-color:var(--wx)}
+.tform button{flex:none;border:0;border-radius:12px;background:var(--wx);color:#fff;font-weight:700;font-size:16px;padding:0 20px}
+.terr{color:#d70015;font-size:13.5px;min-height:1em;margin:8px 0 0}.tnote{font-size:13px;color:var(--mute);line-height:1.6;margin:4px 0 24px}
 .howbar{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;border:0;text-align:left;background:linear-gradient(100deg,#07c160,#0a9f52);color:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 6px 16px rgba(7,193,96,.25)}
 .hi{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center}.hi svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ht{flex:1}.ht b{display:block;font-size:19px;font-weight:800;line-height:1.25}.ht small{display:block;font-size:12px;white-space:nowrap;opacity:.92;margin-top:2px}
@@ -239,6 +244,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
     <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。价格已按美国官网价换算成人民币，国内包邮，以下单当天汇率为准。</p></div>
     <button type="button" class="howbar" id="howbtn"><span class="hi"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><span class="ht"><b>怎么下单</b><small>选好 → 发清单 → 付款 → 收货</small></span><span class="hg">看流程 ›</span></button>
+    <button type="button" class="trackbar" id="trackbtn"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>已下单？<b>输入单号查快递</b></span><i>›</i></button>
   </header>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜鱼油、钙、叶黄素、9号…" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
   <p class="qcount" id="qcount" hidden></p>
@@ -420,6 +426,12 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <li><i>5</i><div><b>包邮到家</b><span>1 月中旬前寄出，国内包邮。整瓶未拆封、英文原标签。</span></div></li>
   </ol></div>
   <div class="foot"><button type="button" class="ink" data-close="howsheet">知道了，去选</button></div>
+</section>
+<section class="sheet" id="tracksheet" role="dialog" aria-modal="true" aria-label="查快递"><div class="grab"></div><button type="button" class="x" data-close="tracksheet" aria-label="关闭">✕</button>
+  <div class="hsb"><h3>查快递</h3><p class="hsub2">寄出后，朋友会在微信里把快递单号发给你。</p>
+  <form id="tf" class="tform"><input id="tn" autocomplete="off" autocapitalize="characters" placeholder="粘贴快递单号，如 SF1234567890" aria-label="快递单号"><button type="submit">查询</button></form>
+  <p class="terr" id="terr" role="alert"></p>
+  <p class="tnote">会打开「快递100」查看物流，自动识别快递公司。顺丰等快递会要求输入收件人手机号后四位。</p></div>
 </section>
 <section class="sheet" id="kit" role="dialog" aria-modal="true" aria-label="套装详情"></section>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="产品详情"></section>
@@ -643,6 +655,12 @@ $("#kit").addEventListener("click", e => {
   const r = e.target.closest("[data-open]"); if (r) { $("#kit").classList.remove("on"); openSheet(r.dataset.open); }
 });
 $("#mask").addEventListener("click", closeKit);
+const openTrack = () => { $("#terr").textContent = ""; $("#tracksheet").classList.add("on"); $("#mask").classList.add("on"); document.body.style.overflow = "hidden"; };
+const closeTrack = () => { $("#tracksheet").classList.remove("on"); if (!$("#sheet").classList.contains("on") && !$("#kit").classList.contains("on") && !$("#howsheet").classList.contains("on")) { $("#mask").classList.remove("on"); document.body.style.overflow = ""; } };
+$("#trackbtn").addEventListener("click", openTrack);
+$("#tracksheet").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeTrack(); });
+$("#mask").addEventListener("click", closeTrack);
+$("#tf").addEventListener("submit", e => { e.preventDefault(); const n = $("#tn").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (n.length < 8) { $("#terr").textContent = "单号好像不完整，再核对一下"; return; } location.href = "https://m.kuaidi100.com/result.jsp?nu=" + encodeURIComponent(n); });
 const openHow = () => { $("#howsheet").scrollTop = 0; $("#howsheet").classList.add("on"); $("#mask").classList.add("on"); document.body.style.overflow = "hidden"; };
 const closeHow = () => { $("#howsheet").classList.remove("on"); if (!$("#sheet").classList.contains("on") && !$("#kit").classList.contains("on")) { $("#mask").classList.remove("on"); document.body.style.overflow = ""; } };
 $("#howbtn").addEventListener("click", openHow);
