@@ -177,7 +177,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 (() => {
   const H = 1058768108; /* 口令的哈希，换口令时一起换 */
   const h = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { x ^= b; x = Math.imul(x, 0x01000193) >>> 0; } return x; };
-  const open = () => document.body.classList.remove("locked");
+  const open = () =>
   try { if (localStorage.getItem("sp-gate") === String(H)) open(); } catch (e) {}
   document.getElementById("gf").addEventListener("submit", e => {
     e.preventDefault();
@@ -190,7 +190,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
   <header class="top">
     <div class="hero">
       <div class="hcopy">
-        <span class="ship">1 月中旬前寄出</span>
+        <span class="ship">1 月中旬前寄出 · 国内包邮</span>
         <h1>美国保健品<br>常备清单</h1>
         <p class="hsub">朋友们常问的几款<br><span>GNC · Costco · 山姆</span></p>
       </div>
@@ -202,7 +202,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
     <div class="vals">
       <div><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>官网原价</b><p>美国官网标价<br>一分不加</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>不另收费</b><p>不收运费<br>不收手续费</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>国内包邮</b><p>寄到你家<br>不收运费和手续费</p></div>
       <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>原装正品</b><p>整瓶未拆封<br>英文原标签</p></div>
     </div>
     <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。价格、付款、收货都在微信里说。</p></div>
@@ -210,7 +210,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
       <li><i>1</i><span>清单里有的：点 <em>＋</em></span></li>
       <li><i>2</i><span>清单里没有的：<a href="#req" class="go">写下想要的 ›</a></span></li>
       <li><i>3</i><span>点 <em class="g">发清单</em>，把清单图发给转你链接的朋友</span></li>
-      <li class="howtip">人民币价格按美国官网原价换算，运费、邮费都不另加，最终以下单当天汇率为准。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
+      <li class="howtip">人民币价格按美国官网原价换算，国内包邮，运费、邮费都不另加，最终以下单当天汇率为准。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
     </ol>
   </header>
   <h2 class="lead">常问的几款<span class="newtag">陆续上新 · 每天更新</span></h2>
@@ -375,7 +375,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
   </section>
 
-  <p class="fine">页面人民币价格按美国官网原价、1 美元≈6.7 元估算，运费、邮费不另加，最终以下单当天汇率为准。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
+  <p class="fine">页面人民币价格按美国官网原价、1 美元≈6.7 元估算，国内包邮，运费、邮费不另加，最终以下单当天汇率为准。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
   
 </div>
 
@@ -629,5 +629,8 @@ render(); bar();
 document.querySelectorAll(".grp").forEach(g => io.observe(g));
 }
 </script>
+<p class="fine" id="stats" hidden style="text-align:center">浏览 <b id="busuanzi_value_site_pv">…</b> 次 · 访客 <b id="busuanzi_value_site_uv">…</b> 人</p>
+<script>if (/[?&]stats/.test(location.search)) { document.getElementById("stats").hidden = false; }</script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
