@@ -631,6 +631,6 @@ document.querySelectorAll(".grp").forEach(g => io.observe(g));
 </script>
 <p class="fine" id="stats" hidden style="text-align:center">浏览 <b id="busuanzi_value_site_pv">…</b> 次 · 访客 <b id="busuanzi_value_site_uv">…</b> 人</p>
 <script>if (/[?&]stats/.test(location.search)) { document.getElementById("stats").hidden = false; }</script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>(function(){var cb="bz"+Date.now();window[cb]=function(d){var a=document.getElementById("busuanzi_value_site_pv"),b=document.getElementById("busuanzi_value_site_uv");if(a)a.textContent=d.site_pv;if(b)b.textContent=d.site_uv;};var s=document.createElement("script");s.async=true;s.referrerPolicy="no-referrer-when-downgrade";s.src="https://busuanzi.ibruce.info/busuanzi?jsonpCallback="+cb;document.body.appendChild(s);})();</script>
 </body>
 </html>
