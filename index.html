@@ -197,7 +197,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
       <li><i>1</i><span>清单里有的：点 <em>＋</em></span></li>
       <li><i>2</i><span>清单里没有的：<a href="#req" class="go">写下想要的 ›</a></span></li>
       <li><i>3</i><span>点 <em class="g">发清单</em>，把清单图发给转你链接的朋友</span></li>
-      <li class="howtip">朋友收到清单后，会按当天汇率在微信里告诉你人民币总价。网页上不用付钱</li>
+      <li class="howtip">价格就是美国官网原价，运费、邮费都不另加，人民币按当天汇率算。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
     </ol>
   </header>
   <h2 class="lead">常问的几款<span class="newtag">陆续上新 · 每天更新</span></h2>
@@ -359,7 +359,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
   </section>
 
-  <p class="fine">页面只标美国官网价，人民币价格由转你链接的朋友按当天汇率告诉你。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
+  <p class="fine">页面价格就是美国官网原价，运费、邮费不另加，人民币按当天汇率算。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
   
 </div>
 
@@ -449,8 +449,8 @@ function bar() {
   let n = 0;
   for (const p of P) n += cart[p.id] || 0;
   const r = reqLines().length;
-  $("#bsum").innerHTML = n ? `已选 <b class="num">${n}</b> 件${r ? ` + 想要 ${r} 样` : ""}<br>发清单后朋友回你价格`
-    : r ? `想要 <b class="num">${r}</b> 样<br>发清单后朋友回你价格` : "还没选<br>点 + 或写下想要的";
+  $("#bsum").innerHTML = n ? `已选 <b class="num">${n}</b> 件${r ? ` + 想要 ${r} 样` : ""}<br>发清单给朋友就能下单`
+    : r ? `想要 <b class="num">${r}</b> 样<br>发清单给朋友就能下单` : "还没选<br>点 + 或写下想要的";
   $("#send").classList.toggle("off", !n && !r);
   save();
 }
@@ -468,7 +468,7 @@ function openSheet(id) {
     <img class="himg" src="${esc(p.img)}" alt="${esc(p.name)}">
     <div class="sb">
       <p class="bd">${NO[p.id]} 号 · ${esc(p.bl)}</p><h3>${esc(p.name)}</h3><p class="en">${esc(p.en)} · ${esc(p.spec)}</p>
-      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">官网价核对中</p>` : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网价 · 人民币价朋友会告诉你</p>`}</div>
+      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">官网价核对中</p>` : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网原价 · 人民币按当天汇率</p>`}</div>
       <dl class="kv"><div><dt>包装说明</dt><dd>${esc(p.what)}</dd></div><div><dt>适合</dt><dd>${esc(p.for)}</dd></div><div><dt>吃法</dt><dd>${esc(p.use)}</dd></div>${brandOf(p) ? `<div><dt>品牌</dt><dd>${esc(brandOf(p))}</dd></div>` : ""}</dl>
       <div class="qa">${p.q.concat(["美国原装未拆封"]).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     </div>
@@ -511,17 +511,17 @@ async function makeCard(items, extra = []) {
   }
   if (items.length) {
     ctx.fillStyle = "#6e6e73"; ctx.font = `30px ${F}`; ctx.fillText(`共 ${n} 件`, PAD, y + 56);
-    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.textAlign = "right"; ctx.fillText("请告诉我人民币价", W - PAD, y + 60); ctx.textAlign = "left";
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.textAlign = "right"; ctx.fillText("按官网价 · 当天汇率", W - PAD, y + 60); ctx.textAlign = "left";
     y += footH;
   }
   if (extra.length) {
     ctx.fillStyle = "#f5f5f7"; rr(ctx, PAD - 16, y, W - (PAD - 16) * 2, exH - 20, 24);
-    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（请帮我查价）", PAD + 4, y + 56);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（同样按官网价）", PAD + 4, y + 56);
     ctx.font = `30px ${F}`; exLines.forEach((l, i) => ctx.fillText(l, PAD + 4, y + 110 + i * LH));
   }
   lastText = "我想要这些：\n" + items.map(([p, q]) => `· ${NO[p.id]} 号 ${p.name}（${p.spec}）× ${q}${p.usd == null ? "，待问价" : `，官网 $${p.usd.toFixed(2)}`}`).join("\n")
-    + (items.length ? `\n共 ${n} 件，请告诉我人民币价` : "")
-    + (extra.length ? `\n另外想要（请帮我查价）：\n` + extra.map(s => "· " + s).join("\n") : "");
+    + (items.length ? `\n共 ${n} 件，按官网价、当天汇率` : "")
+    + (extra.length ? `\n另外想要（同样按官网价）：\n` + extra.map(s => "· " + s).join("\n") : "");
   $("#shareImg").src = c.toDataURL("image/png");
   lastBlob = await new Promise(r => c.toBlob(r, "image/png"));
   $("#copyImg").style.display = (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) ? "" : "none";
