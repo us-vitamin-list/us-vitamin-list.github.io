@@ -154,19 +154,35 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 #gate button{font:inherit;font-size:16px;font-weight:600;padding:0 20px;border:0;border-radius:14px;background:var(--wx);color:#fff}
 .loading{background:#fff;border-radius:18px;padding:22px 18px;color:#3a3a3c;font-size:15px;line-height:1.8;text-align:center;margin:0}
 .newtag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;background:#e8f8ee;color:#07a352;font-size:13px;font-weight:600;letter-spacing:0}
-.path{margin:0 0 8px;font-size:14px;color:#3a3a3c;line-height:1.6}.path a{color:#0a66d8;font-weight:600;text-decoration:none}
-.who{background:#fff;border-radius:18px;padding:14px 16px 12px;margin:0 0 12px}
-.who b{font-size:16px}.who>p{margin:4px 0 10px;color:#6e6e73;font-size:13.5px;line-height:1.6}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1.5px solid #e5e5ea;background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600}
-.chips button[aria-pressed="true"]{background:#07c160;border-color:#07c160;color:#fff}
-.whotip{background:#e8f8ee;border-radius:14px;padding:12px 14px;margin:0 0 12px;color:#1d1d1f;font-size:14.5px;line-height:1.7}
-.whotip b{color:#07a352}.whotip .wt{margin:0}.whotip .sh{margin:10px 0 6px;font-weight:700}
-.set{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}
-.set>div{flex:1;min-width:0}.set b{color:#1d1d1f;margin-right:6px}.set span{font-size:14px}.set em{display:block;font-style:normal;color:#6e6e73;font-size:13px;margin-top:2px}
-.set button{flex:none;background:#07c160;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
-.whotip .sn{margin:10px 0 0;color:#6e6e73;font-size:12.5px}
 .price .rmb{font-size:.62em;color:#6e6e73;font-weight:600;margin-left:6px}
+.srchint{margin:8px 2px 0;font-size:13px;color:var(--mute)}.srchint a{color:#0066cc;font-weight:600;text-decoration:none}
+.kits{margin-top:22px}.kh{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.kh h2{margin:0}.kh span{font-size:13.5px;color:var(--mute)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kit{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:18px;padding:12px;background:linear-gradient(165deg,var(--c) 0%,#fff 80%);box-shadow:0 4px 14px rgba(0,0,0,.06);min-height:184px}
+.ktag{font-size:11.5px;font-weight:700;color:#fff;background:var(--a);border-radius:999px;padding:2px 8px;justify-self:start;align-self:start}
+.kt{font-size:17px;font-weight:800;margin-top:6px;line-height:1.25;color:var(--ink)}
+.ks{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kimgs{display:flex;margin-top:10px}
+.kimgs img{width:50px;height:56px;mix-blend-mode:normal;object-fit:contain;background:#fff;border-radius:12px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.kimgs img+img{margin-left:-10px}
+.kfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:auto;padding-top:10px}
+.kp{font-size:19px;font-weight:800;color:#ff5000;white-space:nowrap;letter-spacing:-.01em}.kp small{font-size:12px;font-weight:600}
+.kgo{flex:none;font-size:13.5px;font-weight:700;color:#fff;background:var(--a);border-radius:999px;padding:7px 14px}
+.kit:not(.big) .kgo{width:28px;height:28px;padding:0 0 2px 1px;display:grid;place-items:center;font-size:20px;line-height:1}
+.kit:not(.big) .kimgs{align-self:center;margin-top:12px}.kit:not(.big) .kimgs img{width:60px;height:66px}.kit:not(.big) .kimgs img+img{margin-left:-16px}
+.kit.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;min-height:0;padding:14px}
+.kit.big .kimgs{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+.kit.big .kimgs img{width:60px;height:72px}
+.kit.big .kt{font-size:21px}.kit.big .kfoot{grid-column:1/-1}
+.searching .kits,.searching .how{display:none}
+.kbh{padding:18px 20px 14px;background:linear-gradient(165deg,var(--c),#fff)}.kbh h3{font-size:24px;margin:6px 0 0;letter-spacing:-.01em}.kbh p{margin:6px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.tiers{display:flex;gap:8px;padding:2px 20px 0;flex-wrap:wrap}.tiers button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:600}.tiers button[aria-pressed=true]{border-color:var(--a);color:var(--a);background:var(--c)}
+.fbt{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:14px 20px 0}.fbt img{width:62px;height:62px;object-fit:contain;background:#f2f2f5;border-radius:12px;padding:5px}.fbt.many{gap:2px;flex-wrap:nowrap}.fbt.many img{width:50px;height:50px;padding:4px}.fbt.many i{font-size:15px;padding:0}.fbt i{font-style:normal;color:var(--mute);font-size:18px;font-weight:700;padding:0 2px}
+.krows{margin:12px 20px 0;background:var(--bg);border-radius:14px}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;cursor:pointer}
+.krow+.krow{border-top:1px solid var(--line)}.krow b{font-size:14.5px;line-height:1.35;display:block;font-weight:600}.krow span{font-size:12.5px;color:var(--mute)}.krow em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
+.ktot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 20px 0;font-size:14px;color:var(--mute)}.ktot b{font-size:24px;color:var(--ink)}
+.knote{margin:10px 20px 0;font-size:12.5px;color:var(--mute)}
 #gate .err{color:#d70015;font-size:14px;margin-top:14px;min-height:1em}
 </style>
 </head>
@@ -202,24 +218,26 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
     <div class="vals">
       <div><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>官网原价</b><p>美国官网标价<br>一分不加</p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>国内包邮</b><p>寄到你家<br>不收运费和手续费</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>国内包邮</b><p>寄到你家<br>不收运费</p></div>
       <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>原装正品</b><p>整瓶未拆封<br>英文原标签</p></div>
     </div>
     <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。价格已按美国官网价换算成人民币，国内包邮，以下单当天汇率为准。</p></div>
-    <ol class="how">
+  </header>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜鱼油、钙、叶黄素、9号…" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
+  <p class="srchint">医生、朋友推荐的，清单里没有？<a href="#req">直接写下来 ›</a></p>
+  <p class="qcount" id="qcount" hidden></p>
+  <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
+  <section class="kits" id="kits">
+    <div class="kh"><h2>帮你配好了</h2><span>不知道买什么？按场景挑一套</span></div>
+    <div class="kgrid" id="kgrid"><button type="button" class="kit big" data-k="0" style="--c:#fff0e3;--a:#c2410c"><span class="ktag">送礼首选</span><b class="kt">孝敬爸妈</b><span class="ks">骨骼 · 心脏 · 护眼</span><span class="kimgs"><img src="img/calcium-official.jpg" alt=""><img src="img/coq100-90-official.jpg" alt=""><img src="img/fish-omega-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>368<small> 起</small></span><span class="kgo">看看这套 ›</span></span></button><button type="button" class="kit" data-k="1" style="--c:#e6efff;--a:#1d5fd1"><span class="ktag">上班族</span><b class="kt">打工人续航</b><span class="ks">多维 · 鱼油 · 护眼</span><span class="kimgs"><img src="img/women-active-official.jpg" alt=""><img src="img/fish-omega-official.jpg" alt=""><img src="img/lutein-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>334<small> 起</small></span><span class="kgo">›</span></span></button><button type="button" class="kit" data-k="2" style="--c:#ffebf1;--a:#c2185b"><span class="ktag">一瓶就够</span><b class="kt">备孕孕期</b><span class="ks">叶酸 · DHA · 铁</span><span class="kimgs"><img src="img/eq-oneday-official.jpg" alt=""><img src="img/upup-prenatal-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>67<small> 起</small></span><span class="kgo">›</span></span></button><button type="button" class="kit" data-k="3" style="--c:#fff5cc;--a:#a16207"><span class="ktag">儿童</span><b class="kt">宝宝肠胃</b><span class="ks">益生菌咀嚼片</span><span class="kimgs"><img src="img/kids-probiotic-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>154</span><span class="kgo">›</span></span></button><button type="button" class="kit" data-k="4" style="--c:#f1e9ff;--a:#7c3aed"><span class="ktag">女士</span><b class="kt">她的每日营养</b><span class="ks">女士多维 · 鱼油</span><span class="kimgs"><img src="img/mm-women-official.jpg" alt=""><img src="img/women-active-official.jpg" alt=""><img src="img/fish-omega-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>89<small> 起</small></span><span class="kgo">›</span></span></button><button type="button" class="kit" data-k="5" style="--c:#e9edf2;--a:#334155"><span class="ktag">男士</span><b class="kt">他的每日营养</b><span class="ks">运动多维 · 鱼油</span><span class="kimgs"><img src="img/megamen-official.jpg" alt=""><img src="img/fish-omega-official.jpg" alt=""><img src="img/maca-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>401<small> 起</small></span><span class="kgo">›</span></span></button><button type="button" class="kit" data-k="6" style="--c:#eceeff;--a:#4338ca"><span class="ktag">倒时差</span><b class="kt">熬夜睡不好</b><span class="ks">褪黑素 · B12</span><span class="kimgs"><img src="img/mel3-official.jpg" alt=""><img src="img/b12-official.jpg" alt=""></span><span class="kfoot"><span class="kp"><small>约 ¥</small>114<small> 起</small></span><span class="kgo">›</span></span></button></div>
+  </section>
+  <ol class="how">
       <li><i>1</i><span>清单里有的：点 <em>＋</em></span></li>
       <li><i>2</i><span>清单里没有的：<a href="#req" class="go">写下想要的 ›</a></span></li>
       <li><i>3</i><span>点 <em class="g">发清单</em>，把清单图发给转你链接的朋友</span></li>
       <li class="howtip">人民币价格按美国官网原价换算，国内包邮，运费、邮费都不另加，最终以下单当天汇率为准。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
-    </ol>
-  </header>
-  <h2 class="lead">常问的几款<span class="newtag">陆续上新 · 每天更新</span></h2>
-  <p class="path"><b>知道要买什么</b>：直接搜编号或名字；医生、朋友推荐的，清单里没有也可以 <a href="#req">写下来 ›</a></p>
-  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜成分、品牌或英文名" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
-  <div class="who" id="who"><b>不知道补什么？按人群挑一套</b><p>点一下人群，看常见搭配和价格，一键整套加入；再点一次回到全部。</p><div class="chips" id="chips"></div></div>
-  <div class="whotip" id="whotip" hidden></div>
-  <p class="qcount" id="qcount" hidden></p>
-  <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
+  </ol>
+  <h2 class="lead">全部产品<span class="newtag">陆续上新 · 每天更新</span></h2>
   <div class="menu">
     <nav class="tabs" id="tabs" aria-label="分类"><button type="button" data-g="0" aria-current="true">男士</button><button type="button" data-g="1" aria-current="false">女士</button><button type="button" data-g="2" aria-current="false">鱼油</button><button type="button" data-g="3" aria-current="false">辅酶 Q10</button><button type="button" data-g="4" aria-current="false">睡眠</button><button type="button" data-g="5" aria-current="false">孕期</button><button type="button" data-g="6" aria-current="false">护眼</button><button type="button" data-g="7" aria-current="false">补钙</button><button type="button" data-g="8" aria-current="false">儿童</button><button type="button" data-g="9" aria-current="false">维生素</button><button type="button" data-g="10" aria-current="false">益生菌</button></nav>
     <main id="list"><section class="grp" id="g0" data-g="0"><h2>男士<span>2 款</span></h2><div class="list">
@@ -382,6 +400,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 <div class="bar"><div class="in"><div class="bsum" id="bsum"></div><button type="button" class="wx off" id="send">发清单</button></div></div>
 
 <div class="mask" id="mask"></div>
+<section class="sheet" id="kit" role="dialog" aria-modal="true" aria-label="套装详情"></section>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="产品详情"></section>
 <div class="share" id="share" role="dialog" aria-modal="true" aria-label="清单图片">
   <img id="shareImg" alt="清单图片">
@@ -565,42 +584,49 @@ $("#mask").addEventListener("click", closeSheet);
 $("#send").addEventListener("click", () => { const items = P.filter(p => cart[p.id]).map(p => [p, cart[p.id]]); if (!items.length && !reqLines().length) { toast("先点 + 选产品，或写下想要的"); return; } makeCard(items, reqLines()); });
 const norm = s => String(s).toLowerCase().replace(/[\s\-·・,，、/()（）]+/g, "");
 const HAY = {}; for (const p of P) HAY[p.id] = norm([NO[p.id] + "号", p.name, p.en, p.bl, p.fn, p.spec, p.what, p.for, CT[p.cat], p.cat].join(" "));
-const WHO = [
-  {k:"上班族", t:"常看屏幕、加班、外卖多的人，常见做法是<b>一瓶复合维生素打底</b>，再按需要加<b>鱼油</b>、<b>叶黄素</b>（护眼）、<b>B12</b>（素食或常觉得累）、<b>益生菌</b>；偶尔睡不好、倒时差的人会备<b>褪黑素</b>。", ids:["megamen","women-active","mm-women","fish-omega","lutein","b12","probiotic","mel3"], sets:[{n:"入门",l:"鱼油 + 叶黄素",ids:["fish-omega","lutein"]},{n:"全面 · 女",l:"女士多维 + 鱼油 + 叶黄素",ids:["women-active","fish-omega","lutein"]},{n:"全面 · 男",l:"男士多维 + 鱼油 + 叶黄素",ids:["megamen","fish-omega","lutein"]}]},
-  {k:"中老年", t:"中老年人常问的是<b>钙 + 维生素 D</b>（骨骼）、<b>辅酶 Q10</b>（心脏）、<b>鱼油</b>、<b>护眼</b>和 <b>B12</b>。正在吃药、有慢病的，买之前请先问医生。", ids:["calcium","topcare-cal","coq100-90","coq100-180","coq200","fish-omega-210","fish-joint","wg-eye","kroger-eye","b12"], sets:[{n:"入门",l:"钙 + D、辅酶 Q10",ids:["calcium","coq100-90"]},{n:"全面",l:"钙 + D、辅酶 Q10、鱼油、护眼、B12",ids:["calcium","coq100-90","fish-omega","wg-eye","b12"]}]},
-  {k:"备孕孕期", t:"孕期复合维生素一般含<b>叶酸</b>、<b>DHA</b>、<b>铁</b>，一天一粒，备孕就可以开始吃。选一款就够，不要几款叠着吃；具体请听产检医生的。", ids:["eq-oneday","eq-prenatal","upup-prenatal"], sets:[{n:"一瓶就够",l:"Equate 孕期每日一粒（叶酸 + DHA + 铁）",ids:["eq-oneday"]},{n:"想加胆碱",l:"up&up 孕期多维 + 胆碱组合装",ids:["upup-prenatal"]}]},
-  {k:"儿童", t:"小朋友常选<b>益生菌咀嚼片</b>，青少年有专门的<b>复合维生素</b>。剂量按瓶身年龄说明，清单里没有的儿童款也可以写下来。", ids:["kids-probiotic","mega-teen"], sets:[{n:"小朋友",l:"儿童益生菌咀嚼片",ids:["kids-probiotic"]}]},
-  {k:"女士", t:"女士多维按生活方式选：<b>活力款</b>适合爱运动、忙碌的，<b>山姆款</b>一天一片、一瓶吃大半年，<b>代谢款</b>适合关注血糖的。", ids:["women-active","women-active-180","women-diabetic","mm-women"], sets:[{n:"省心",l:"山姆女士多维，一天一片吃大半年",ids:["mm-women"]},{n:"全面",l:"女士活力多维 + 鱼油 + 叶黄素",ids:["women-active","fish-omega","lutein"]}]},
-  {k:"男士", t:"男士常选<b>运动多维</b>打底，另有<b>玛卡</b>。", ids:["megamen","maca"], sets:[{n:"打底",l:"男士运动多维 + 鱼油",ids:["megamen","fish-omega"]},{n:"加玛卡",l:"男士运动多维 + 玛卡",ids:["megamen","maca"]}]}
+const WHY = {"calcium":"骨骼：钙 600mg + 维生素 D","coq100-90":"心脏：辅酶 Q10，每天 1 粒","fish-omega":"鱼油：每粒 1000mg EPA+DHA","wg-eye":"护眼：叶黄素 + 维生素 A、C、E","b12":"精力：B12 舌下速溶，一瓶 300 片","lutein":"护眼：叶黄素 25mg，常看屏幕","women-active":"打底：女士活力多维","megamen":"打底：男士运动多维","mm-women":"打底：一天一片，吃大半年","maca":"玛卡 900mg + 精氨酸","eq-oneday":"叶酸 + DHA + 铁，一天一粒","upup-prenatal":"孕期多维 + 胆碱 110mg","kids-probiotic":"肠胃：益生菌咀嚼片，葡萄味","mel3":"睡眠：缓释褪黑素 3mg"};
+const KITS = [
+  {k:"孝敬爸妈", tag:"送礼首选", s:"骨骼 · 心脏 · 护眼", c:"#fff0e3", a:"#c2410c", big:true, t:"给长辈最常问的几样：钙 + D 管骨骼，辅酶 Q10 管心脏，再加鱼油、护眼和 B12。整瓶未拆封、英文原标签，送人也体面。", tiers:[{n:"心意款",ids:["calcium","coq100-90"]},{n:"全面款",ids:["calcium","coq100-90","fish-omega","wg-eye","b12"]}]},
+  {k:"打工人续航", tag:"上班族", s:"多维 · 鱼油 · 护眼", c:"#e6efff", a:"#1d5fd1", t:"常看屏幕、加班、外卖多：一瓶复合维生素打底，鱼油和叶黄素是最常加的两样。", tiers:[{n:"女生款",ids:["women-active","fish-omega","lutein"]},{n:"男生款",ids:["megamen","fish-omega","lutein"]},{n:"轻量款",ids:["fish-omega","lutein"]}]},
+  {k:"备孕孕期", tag:"一瓶就够", s:"叶酸 · DHA · 铁", c:"#ffebf1", a:"#c2185b", t:"孕期复合维生素一般含叶酸、DHA、铁，备孕就能开始吃。选一瓶就够，不要叠着吃；具体听产检医生的。", tiers:[{n:"每日一粒",ids:["eq-oneday"]},{n:"加胆碱",ids:["upup-prenatal"]}]},
+  {k:"宝宝肠胃", tag:"儿童", s:"益生菌咀嚼片", c:"#fff5cc", a:"#a16207", t:"小朋友常选益生菌咀嚼片，葡萄味好入口。用量按瓶身的年龄说明。", tiers:[{n:"一瓶",ids:["kids-probiotic"]}]},
+  {k:"她的每日营养", tag:"女士", s:"女士多维 · 鱼油", c:"#f1e9ff", a:"#7c3aed", t:"山姆款一天一片、一瓶吃大半年，最省心；爱运动、忙碌的选活力款，再配鱼油。", tiers:[{n:"省心款",ids:["mm-women"]},{n:"活力款",ids:["women-active","fish-omega"]}]},
+  {k:"他的每日营养", tag:"男士", s:"运动多维 · 鱼油", c:"#e9edf2", a:"#334155", t:"男士常选运动多维打底，再配鱼油；另有玛卡。", tiers:[{n:"基础款",ids:["megamen","fish-omega"]},{n:"加玛卡",ids:["megamen","maca"]}]},
+  {k:"熬夜睡不好", tag:"倒时差", s:"褪黑素 · B12", c:"#eceeff", a:"#4338ca", t:"偶尔睡不好、倒时差的人常备褪黑素；常觉得累可以加 B12。孕妇、哺乳期和儿童不建议吃褪黑素。", tiers:[{n:"助眠",ids:["mel3"]},{n:"助眠 + 精力",ids:["mel3","b12"]}]}
 ];
-let who = -1;
-$("#chips").innerHTML = WHO.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="false">${w.k}</button>`).join("");
-function setWho(i) {
-  who = i;
-  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === i)));
-  const w = WHO[i];
-  $("#whotip").hidden = !w; if (w) $("#whotip").innerHTML = `<p class="wt">${w.t}</p><p class="sh">不知道选哪个？直接拿一套：</p>` + w.sets.map((x, j) => { const sum = x.ids.reduce((a, id) => a + cny(byId(id)), 0); return `<div class="set"><div><b>${x.n}</b><span>${x.l}</span><em>${x.ids.map(id => NO[id] + " 号").join(" + ")} · 约 ¥${sum}</em></div><button type="button" data-set="${j}">整套加入</button></div>`; }).join("") + `<p class="sn">保健品不是药，仅供参考；正在吃药或有慢病的，先问医生。</p>`;
-  document.body.classList.toggle("searching", !!w);
-  document.querySelectorAll(".item").forEach(el => el.classList.toggle("hide", !!w && !w.ids.includes(el.dataset.open)));
-  document.querySelectorAll(".grp").forEach(g => g.classList.toggle("hide", !g.querySelector(".item:not(.hide)")));
-  $("#qcount").hidden = !w; if (w) $("#qcount").textContent = `${w.k}常选 ${w.ids.length} 款`;
-  $("#none").hidden = true;
+const sumY = ids => ids.reduce((a, id) => a + cny(byId(id)), 0);
+const sumU = ids => ids.reduce((a, id) => a + byId(id).usd, 0);
+window.__x = {KITS, WHY, cny, NO, byId, sumY};
+$("#kgrid").innerHTML = KITS.map((k, i) => {
+  const lo = Math.min(...k.tiers.map(t => sumY(t.ids)));
+  const pics = [...new Set(k.tiers.flatMap(t => t.ids))].slice(0, 3);
+  return `<button type="button" class="kit${k.big ? " big" : ""}" data-k="${i}" style="--c:${k.c};--a:${k.a}"><span class="ktag">${k.tag}</span><b class="kt">${k.k}</b><span class="ks">${k.s}</span><span class="kimgs">${pics.map(id => `<img src="${byId(id).img}" alt="">`).join("")}</span><span class="kfoot"><span class="kp"><small>约 ¥</small>${lo}${k.tiers.length > 1 ? "<small> 起</small>" : ""}</span><span class="kgo">${k.big ? "看看这套 ›" : "›"}</span></span></button>`;
+}).join("");
+let kitI = -1, tierI = 0;
+function openKit(i, j) {
+  kitI = i; tierI = j; const k = KITS[i], t = k.tiers[j], el = $("#kit");
+  el.style.setProperty("--c", k.c); el.style.setProperty("--a", k.a);
+  el.innerHTML = `<div class="grab"></div><button type="button" class="x" id="kx" aria-label="关闭">✕</button>
+    <div class="kbh"><span class="ktag">${k.tag}</span><h3>${k.k}</h3><p>${k.t}</p></div>
+    ${k.tiers.length > 1 ? `<div class="tiers">${k.tiers.map((x, n) => `<button type="button" data-tier="${n}" aria-pressed="${n === j}">${x.n} · 约 ¥${sumY(x.ids)}</button>`).join("")}</div>` : ""}
+    <div class="fbt${t.ids.length > 3 ? " many" : ""}">${t.ids.map(id => `<img src="${byId(id).img}" alt="">`).join("<i>+</i>")}</div>
+    <div class="krows">${t.ids.map(id => { const p = byId(id); return `<div class="krow" data-open="${id}"><div><b><span class="no">${NO[id]}</span>${esc(p.name)}</b><span>${esc(WHY[id] || p.fn)}</span></div><em>约 ¥${cny(p)}</em></div>`; }).join("")}</div>
+    <div class="ktot"><span>共 ${t.ids.length} 件 · 美国官网 $${sumU(t.ids).toFixed(2)}</span><b>约 ¥${sumY(t.ids)}</b></div>
+    <p class="knote">点单品看详情。人民币按 1 美元≈${FX} 元估算，国内包邮，以下单当天汇率为准。保健品不是药；在吃药或有慢病的，先问医生。</p>
+    <div class="foot"><button type="button" class="ink" id="kitAdd">整套加入清单 · 约 ¥${sumY(t.ids)}</button></div>`;
+  el.scrollTop = 0; el.classList.add("on"); $("#mask").classList.add("on"); document.body.style.overflow = "hidden";
 }
-$("#whotip").addEventListener("click", e => {
-  const b = e.target.closest("[data-set]"); if (!b || who < 0) return;
-  const x = WHO[who].sets[Number(b.dataset.set)];
-  for (const id of x.ids) if (!cart[id]) setQty(id, 1);
-  toast(`已加入 ${x.ids.length} 件，点右下角「发清单」就行`);
+function closeKit() { $("#kit").classList.remove("on"); if (!$("#sheet").classList.contains("on")) { $("#mask").classList.remove("on"); document.body.style.overflow = ""; } }
+$("#kgrid").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) openKit(Number(b.dataset.k), KITS[Number(b.dataset.k)].big ? 1 : 0); });
+$("#kit").addEventListener("click", e => {
+  if (e.target.closest("#kx")) return closeKit();
+  const tb = e.target.closest("[data-tier]"); if (tb) return openKit(kitI, Number(tb.dataset.tier));
+  if (e.target.closest("#kitAdd")) { const ids = KITS[kitI].tiers[tierI].ids; for (const id of ids) if (!cart[id]) setQty(id, 1); closeKit(); toast(`已加入 ${ids.length} 件，点右下角「发清单」就行`); return; }
+  const r = e.target.closest("[data-open]"); if (r) { $("#kit").classList.remove("on"); openSheet(r.dataset.open); }
 });
-$("#chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-w]"); if (!b) return;
-  const i = Number(b.dataset.w);
-  $("#q").value = ""; $("#qx").hidden = true;
-  setWho(who === i ? -1 : i);
-  $("#who").scrollIntoView({block: "start"});
-});
+$("#mask").addEventListener("click", closeKit);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeKit(); });
 function search(raw) {
-  if (who >= 0) setWho(-1);
   const q = norm(raw);
   document.body.classList.toggle("searching", !!q);
   $("#qx").hidden = !raw;
