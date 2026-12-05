@@ -153,6 +153,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 #gate input{flex:1;min-width:0;font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid #d2d2d7;border-radius:14px;background:#fff}
 #gate button{font:inherit;font-size:16px;font-weight:600;padding:0 20px;border:0;border-radius:14px;background:var(--wx);color:#fff}
 .loading{background:#fff;border-radius:18px;padding:22px 18px;color:#3a3a3c;font-size:15px;line-height:1.8;text-align:center;margin:0}
+.newtag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;background:#e8f8ee;color:#07a352;font-size:13px;font-weight:600;letter-spacing:0}
 #gate .err{color:#d70015;font-size:14px;margin-top:14px;min-height:1em}
 </style>
 </head>
@@ -199,7 +200,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
       <li class="howtip">朋友收到清单后，会按当天汇率在微信里告诉你人民币总价。网页上不用付钱</li>
     </ol>
   </header>
-  <h2 class="lead">常问的几款</h2>
+  <h2 class="lead">常问的几款<span class="newtag">陆续上新 · 每天更新</span></h2>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜成分、品牌或英文名" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
   <p class="qcount" id="qcount" hidden></p>
   <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
