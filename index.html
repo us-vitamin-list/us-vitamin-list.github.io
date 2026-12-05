@@ -154,6 +154,19 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 #gate button{font:inherit;font-size:16px;font-weight:600;padding:0 20px;border:0;border-radius:14px;background:var(--wx);color:#fff}
 .loading{background:#fff;border-radius:18px;padding:22px 18px;color:#3a3a3c;font-size:15px;line-height:1.8;text-align:center;margin:0}
 .newtag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;background:#e8f8ee;color:#07a352;font-size:13px;font-weight:600;letter-spacing:0}
+.path{margin:0 0 8px;font-size:14px;color:#3a3a3c;line-height:1.6}.path a{color:#0a66d8;font-weight:600;text-decoration:none}
+.who{background:#fff;border-radius:18px;padding:14px 16px 12px;margin:0 0 12px}
+.who b{font-size:16px}.who>p{margin:4px 0 10px;color:#6e6e73;font-size:13.5px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid #e5e5ea;background:#f5f5f7;color:#1d1d1f;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600}
+.chips button[aria-pressed="true"]{background:#07c160;border-color:#07c160;color:#fff}
+.whotip{background:#e8f8ee;border-radius:14px;padding:12px 14px;margin:0 0 12px;color:#1d1d1f;font-size:14.5px;line-height:1.7}
+.whotip b{color:#07a352}.whotip .wt{margin:0}.whotip .sh{margin:10px 0 6px;font-weight:700}
+.set{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}
+.set>div{flex:1;min-width:0}.set b{color:#1d1d1f;margin-right:6px}.set span{font-size:14px}.set em{display:block;font-style:normal;color:#6e6e73;font-size:13px;margin-top:2px}
+.set button{flex:none;background:#07c160;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.whotip .sn{margin:10px 0 0;color:#6e6e73;font-size:12.5px}
+.price .rmb{font-size:.62em;color:#6e6e73;font-weight:600;margin-left:6px}
 #gate .err{color:#d70015;font-size:14px;margin-top:14px;min-height:1em}
 </style>
 </head>
@@ -197,11 +210,14 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
       <li><i>1</i><span>清单里有的：点 <em>＋</em></span></li>
       <li><i>2</i><span>清单里没有的：<a href="#req" class="go">写下想要的 ›</a></span></li>
       <li><i>3</i><span>点 <em class="g">发清单</em>，把清单图发给转你链接的朋友</span></li>
-      <li class="howtip">价格就是美国官网原价，运费、邮费都不另加，人民币按当天汇率算。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
+      <li class="howtip">人民币价格按美国官网原价换算，运费、邮费都不另加，最终以下单当天汇率为准。要下单、付款，直接找转你链接的朋友就行，网页上不用付钱</li>
     </ol>
   </header>
   <h2 class="lead">常问的几款<span class="newtag">陆续上新 · 每天更新</span></h2>
+  <p class="path"><b>知道要买什么</b>：直接搜编号或名字；医生、朋友推荐的，清单里没有也可以 <a href="#req">写下来 ›</a></p>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜成分、品牌或英文名" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
+  <div class="who" id="who"><b>不知道补什么？按人群挑一套</b><p>点一下人群，看常见搭配和价格，一键整套加入；再点一次回到全部。</p><div class="chips" id="chips"></div></div>
+  <div class="whotip" id="whotip" hidden></div>
   <p class="qcount" id="qcount" hidden></p>
   <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按官网价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
   <div class="menu">
@@ -210,37 +226,37 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <article class="item" data-open="megamen" role="button" tabindex="0" aria-label="GNC 男士运动复合维生素">
       <div class="pic"><img src="img/megamen-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">1</span>GNC 男士运动复合维生素</h3><p class="en2">GNC Mega Men Sport Multivitamin</p><p class="fn">男士多维，支持运动表现和肌肉功能</p><p class="spec">90 粒 · 45 天量</p>
-        <div class="buy" data-buy="megamen"><div><p class="price num"><small>$</small>34.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="megamen" aria-label="加入 GNC 男士运动复合维生素">+</button></div></div>
+        <div class="buy" data-buy="megamen"><div><p class="price num"><small>约 ¥</small>234</p><p class="usd">美国官网 $34.99</p></div><button type="button" class="plus" data-d="1" data-id="megamen" aria-label="加入 GNC 男士运动复合维生素">+</button></div></div>
     </article>
     <article class="item" data-open="maca" role="button" tabindex="0" aria-label="GNC 男士玛卡">
       <div class="pic"><img src="img/maca-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">2</span>GNC 男士玛卡</h3><p class="en2">GNC Men's Maca Man</p><p class="fn">玛卡 900mg + 精氨酸 1000mg</p><p class="spec">60 粒素食片 · 20 天量</p>
-        <div class="buy" data-buy="maca"><div><p class="price num"><small>$</small>36.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="maca" aria-label="加入 GNC 男士玛卡">+</button></div></div>
+        <div class="buy" data-buy="maca"><div><p class="price num"><small>约 ¥</small>248</p><p class="usd">美国官网 $36.99</p></div><button type="button" class="plus" data-d="1" data-id="maca" aria-label="加入 GNC 男士玛卡">+</button></div></div>
     </article></div></section><section class="grp" id="g1" data-g="1"><h2>女士<span>4 款</span></h2><div class="list">
     <article class="item" data-open="women-active" role="button" tabindex="0" aria-label="GNC 女士复合维生素 · 活力款">
       <div class="pic"><img src="img/women-active-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">3</span>GNC 女士复合维生素 · 活力款</h3><p class="en2">GNC Women's Ultra Mega Active</p><p class="fn">活力女士多维，支持能量、骨骼和免疫</p><p class="spec">90 粒 · 45 天量</p>
-        <div class="buy" data-buy="women-active"><div><p class="price num"><small>$</small>34.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="women-active" aria-label="加入 GNC 女士复合维生素 · 活力款">+</button></div></div>
+        <div class="buy" data-buy="women-active"><div><p class="price num"><small>约 ¥</small>234</p><p class="usd">美国官网 $34.99</p></div><button type="button" class="plus" data-d="1" data-id="women-active" aria-label="加入 GNC 女士复合维生素 · 活力款">+</button></div></div>
     </article>
     <article class="item" data-open="women-active-180" role="button" tabindex="0" aria-label="GNC 女士复合维生素 · 活力款 · 大盒">
       <div class="pic"><img src="img/women-active-180-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">4</span>GNC 女士复合维生素 · 活力款 · 大盒</h3><p class="en2">GNC Women's Active Multivitamin</p><p class="fn">活力女士多维，大盒装吃 3 个月</p><p class="spec">180 粒 · 90 天量</p>
-        <div class="buy" data-buy="women-active-180"><div><p class="price num"><small>$</small>47.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="women-active-180" aria-label="加入 GNC 女士复合维生素 · 活力款 · 大盒">+</button></div></div>
+        <div class="buy" data-buy="women-active-180"><div><p class="price num"><small>约 ¥</small>322</p><p class="usd">美国官网 $47.99</p></div><button type="button" class="plus" data-d="1" data-id="women-active-180" aria-label="加入 GNC 女士复合维生素 · 活力款 · 大盒">+</button></div></div>
     </article>
     <article class="item" data-open="women-diabetic" role="button" tabindex="0" aria-label="GNC 女士复合维生素 · 代谢款">
       <div class="pic"><img src="img/women-diabetic-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">5</span>GNC 女士复合维生素 · 代谢款</h3><p class="en2">GNC Women's Multivitamin Diabetic Support</p><p class="fn">女士多维，支持糖代谢和循环</p><p class="spec">90 粒 · 45 天量</p>
-        <div class="buy" data-buy="women-diabetic"><div><p class="price num"><small>$</small>34.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="women-diabetic" aria-label="加入 GNC 女士复合维生素 · 代谢款">+</button></div></div>
+        <div class="buy" data-buy="women-diabetic"><div><p class="price num"><small>约 ¥</small>234</p><p class="usd">美国官网 $34.99</p></div><button type="button" class="plus" data-d="1" data-id="women-diabetic" aria-label="加入 GNC 女士复合维生素 · 代谢款">+</button></div></div>
     </article>
     <article class="item" data-open="mm-women" role="button" tabindex="0" aria-label="Member's Mark 进阶女士复合维生素">
       <div class="pic"><img src="img/mm-women-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">6</span>Member's Mark 进阶女士复合维生素</h3><p class="en2">Member's Mark Advanced Women's Multivitamin</p><p class="fn">女士多维，一天一片，一瓶吃大半年</p><p class="spec">275 片 · 每天 1 片</p>
-        <div class="buy" data-buy="mm-women"><div><p class="price num"><small>$</small>13.34</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="mm-women" aria-label="加入 Member's Mark 进阶女士复合维生素">+</button></div></div>
+        <div class="buy" data-buy="mm-women"><div><p class="price num"><small>约 ¥</small>89</p><p class="usd">美国官网 $13.34</p></div><button type="button" class="plus" data-d="1" data-id="mm-women" aria-label="加入 Member's Mark 进阶女士复合维生素">+</button></div></div>
     </article></div></section><section class="grp" id="g2" data-g="2"><h2>鱼油<span>5 款</span></h2><div class="list">
     <article class="item" data-open="fish-joint" role="button" tabindex="0" aria-label="GNC 三倍浓度鱼油 + 关节">
       <div class="pic"><img src="img/fish-joint-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">7</span>GNC 三倍浓度鱼油 + 关节</h3><p class="en2">GNC Triple Strength Fish Oil Plus Joint</p><p class="fn">高浓度鱼油，加关节支持成分</p><p class="spec">60 粒 · 30 天量</p>
-        <div class="buy" data-buy="fish-joint"><div><p class="price num"><small>$</small>34.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="fish-joint" aria-label="加入 GNC 三倍浓度鱼油 + 关节">+</button></div></div>
+        <div class="buy" data-buy="fish-joint"><div><p class="price num"><small>约 ¥</small>234</p><p class="usd">美国官网 $34.99</p></div><button type="button" class="plus" data-d="1" data-id="fish-joint" aria-label="加入 GNC 三倍浓度鱼油 + 关节">+</button></div></div>
     </article>
     <article class="item" data-open="fish-resv" role="button" tabindex="0" aria-label="GNC 三倍浓度鱼油 + 白藜芦醇">
       <div class="pic"><img src="img/fish-resv-official.jpg" alt="" loading="lazy"></div>
@@ -250,12 +266,12 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <article class="item" data-open="fish-omega" role="button" tabindex="0" aria-label="GNC 三倍浓度鱼油 Ultra">
       <div class="pic"><img src="img/fish-omega-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">9</span>GNC 三倍浓度鱼油 Ultra</h3><p class="en2">GNC Omega Triple Strength Fish Oil Ultra</p><p class="fn">每天 1 粒，1000mg EPA+DHA</p><p class="spec">30 粒 · 30 天量</p>
-        <div class="buy" data-buy="fish-omega"><div><p class="price num"><small>$</small>24.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="fish-omega" aria-label="加入 GNC 三倍浓度鱼油 Ultra">+</button></div></div>
+        <div class="buy" data-buy="fish-omega"><div><p class="price num"><small>约 ¥</small>167</p><p class="usd">美国官网 $24.99</p></div><button type="button" class="plus" data-d="1" data-id="fish-omega" aria-label="加入 GNC 三倍浓度鱼油 Ultra">+</button></div></div>
     </article>
     <article class="item" data-open="fish-omega-210" role="button" tabindex="0" aria-label="GNC 三倍浓度鱼油 Ultra · 大瓶">
       <div class="pic"><img src="img/fish-omega-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">10</span>GNC 三倍浓度鱼油 Ultra · 大瓶</h3><p class="en2">GNC Omega Triple Strength Fish Oil Ultra</p><p class="fn">每天 1 粒，一瓶吃 7 个月</p><p class="spec">210 粒 · 210 天量</p>
-        <div class="buy" data-buy="fish-omega-210"><div><p class="price num"><small>$</small>79.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="fish-omega-210" aria-label="加入 GNC 三倍浓度鱼油 Ultra · 大瓶">+</button></div></div>
+        <div class="buy" data-buy="fish-omega-210"><div><p class="price num"><small>约 ¥</small>536</p><p class="usd">美国官网 $79.99</p></div><button type="button" class="plus" data-d="1" data-id="fish-omega-210" aria-label="加入 GNC 三倍浓度鱼油 Ultra · 大瓶">+</button></div></div>
     </article>
     <article class="item" data-open="krill" role="button" tabindex="0" aria-label="Herbalife 南极磷虾油胶囊">
       <div class="pic"><img src="img/krill-official.jpg" alt="" loading="lazy"></div>
@@ -270,57 +286,57 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <article class="item" data-open="coq100-180" role="button" tabindex="0" aria-label="Walgreens 辅酶 Q10 100mg">
       <div class="pic"><img src="img/coq100-180-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">13</span>Walgreens 辅酶 Q10 100mg</h3><p class="en2">Walgreens CoQ-10 100 mg</p><p class="fn">每天 1 粒，支持心血管健康</p><p class="spec">180 粒软胶囊 · 半年量</p>
-        <div class="buy" data-buy="coq100-180"><div><p class="price num"><small>$</small>56.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="coq100-180" aria-label="加入 Walgreens 辅酶 Q10 100mg">+</button></div></div>
+        <div class="buy" data-buy="coq100-180"><div><p class="price num"><small>约 ¥</small>382</p><p class="usd">美国官网 $56.99</p></div><button type="button" class="plus" data-d="1" data-id="coq100-180" aria-label="加入 Walgreens 辅酶 Q10 100mg">+</button></div></div>
     </article>
     <article class="item" data-open="coq100-90" role="button" tabindex="0" aria-label="Walgreens 辅酶 Q10 100mg">
       <div class="pic"><img src="img/coq100-90-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">14</span>Walgreens 辅酶 Q10 100mg</h3><p class="en2">Walgreens CoQ-10 100 mg</p><p class="fn">每天 1 粒，支持心脏健康</p><p class="spec">90 粒软胶囊 · 3 个月量</p>
-        <div class="buy" data-buy="coq100-90"><div><p class="price num"><small>$</small>39.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="coq100-90" aria-label="加入 Walgreens 辅酶 Q10 100mg">+</button></div></div>
+        <div class="buy" data-buy="coq100-90"><div><p class="price num"><small>约 ¥</small>268</p><p class="usd">美国官网 $39.99</p></div><button type="button" class="plus" data-d="1" data-id="coq100-90" aria-label="加入 Walgreens 辅酶 Q10 100mg">+</button></div></div>
     </article></div></section><section class="grp" id="g4" data-g="4"><h2>睡眠<span>2 款</span></h2><div class="list">
     <article class="item" data-open="mel3" role="button" tabindex="0" aria-label="GNC 褪黑素 3mg">
       <div class="pic"><img src="img/mel3-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">15</span>GNC 褪黑素 3mg</h3><p class="en2">GNC Melatonin 3 mg</p><p class="fn">缓释褪黑素，支持安稳睡眠</p><p class="spec">60 片 · 60 天量</p>
-        <div class="buy" data-buy="mel3"><div><p class="price num"><small>$</small>16.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="mel3" aria-label="加入 GNC 褪黑素 3mg">+</button></div></div>
+        <div class="buy" data-buy="mel3"><div><p class="price num"><small>约 ¥</small>114</p><p class="usd">美国官网 $16.99</p></div><button type="button" class="plus" data-d="1" data-id="mel3" aria-label="加入 GNC 褪黑素 3mg">+</button></div></div>
     </article>
     <article class="item" data-open="mel5" role="button" tabindex="0" aria-label="GNC 褪黑素 5mg">
       <div class="pic"><img src="img/mel5-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">16</span>GNC 褪黑素 5mg</h3><p class="en2">GNC Melatonin 5 mg</p><p class="fn">素食褪黑素片，支持安稳睡眠</p><p class="spec">60 片 · 60 天量</p>
-        <div class="buy" data-buy="mel5"><div><p class="price num"><small>$</small>19.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="mel5" aria-label="加入 GNC 褪黑素 5mg">+</button></div></div>
+        <div class="buy" data-buy="mel5"><div><p class="price num"><small>约 ¥</small>134</p><p class="usd">美国官网 $19.99</p></div><button type="button" class="plus" data-d="1" data-id="mel5" aria-label="加入 GNC 褪黑素 5mg">+</button></div></div>
     </article></div></section><section class="grp" id="g5" data-g="5"><h2>孕期<span>3 款</span></h2><div class="list">
     <article class="item" data-open="eq-oneday" role="button" tabindex="0" aria-label="Equate 孕期每日一粒">
       <div class="pic"><img src="img/eq-oneday-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">17</span>Equate 孕期每日一粒</h3><p class="en2">Equate One Daily Prenatal</p><p class="fn">一天一粒，含叶酸、DHA 和铁</p><p class="spec">60 粒 · 2 个月量</p>
-        <div class="buy" data-buy="eq-oneday"><div><p class="price num"><small>$</small>15.58</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="eq-oneday" aria-label="加入 Equate 孕期每日一粒">+</button></div></div>
+        <div class="buy" data-buy="eq-oneday"><div><p class="price num"><small>约 ¥</small>104</p><p class="usd">美国官网 $15.58</p></div><button type="button" class="plus" data-d="1" data-id="eq-oneday" aria-label="加入 Equate 孕期每日一粒">+</button></div></div>
     </article>
     <article class="item" data-open="eq-prenatal" role="button" tabindex="0" aria-label="Equate 孕期维生素（叶酸 + DHA）">
       <div class="pic"><img src="img/eq-prenatal-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">18</span>Equate 孕期维生素（叶酸 + DHA）</h3><p class="en2">Equate Prenatal Folic Acid + DHA</p><p class="fn">孕期复合维生素，叶酸 + DHA</p><p class="spec">100 粒软胶囊</p>
-        <div class="buy" data-buy="eq-prenatal"><div><p class="price num"><small>$</small>14.88</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="eq-prenatal" aria-label="加入 Equate 孕期维生素（叶酸 + DHA）">+</button></div></div>
+        <div class="buy" data-buy="eq-prenatal"><div><p class="price num"><small>约 ¥</small>100</p><p class="usd">美国官网 $14.88</p></div><button type="button" class="plus" data-d="1" data-id="eq-prenatal" aria-label="加入 Equate 孕期维生素（叶酸 + DHA）">+</button></div></div>
     </article>
     <article class="item" data-open="upup-prenatal" role="button" tabindex="0" aria-label="up&amp;up 孕期复合维生素组合装">
       <div class="pic"><img src="img/upup-prenatal-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">19</span>up&amp;up 孕期复合维生素组合装</h3><p class="en2">up&amp;up Prenatal Daily Multivitamin Combo</p><p class="fn">孕期多维 + 胆碱 110mg，每天各 1 粒</p><p class="spec">30 粒软胶囊 + 30 片胆碱</p>
-        <div class="buy" data-buy="upup-prenatal"><div><p class="price num"><small>$</small>9.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="upup-prenatal" aria-label="加入 up&amp;up 孕期复合维生素组合装">+</button></div></div>
+        <div class="buy" data-buy="upup-prenatal"><div><p class="price num"><small>约 ¥</small>67</p><p class="usd">美国官网 $9.99</p></div><button type="button" class="plus" data-d="1" data-id="upup-prenatal" aria-label="加入 up&amp;up 孕期复合维生素组合装">+</button></div></div>
     </article></div></section><section class="grp" id="g6" data-g="6"><h2>护眼<span>3 款</span></h2><div class="list">
     <article class="item" data-open="lutein" role="button" tabindex="0" aria-label="trunature 叶黄素 + 玉米黄质">
       <div class="pic"><img src="img/lutein-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">20</span>trunature 叶黄素 + 玉米黄质</h3><p class="en2">trunature Vision Complex Lutein &amp; Zeaxanthin</p><p class="fn">25mg 叶黄素 + 5mg 玉米黄质，护眼</p><p class="spec">140 粒软胶囊 · 140 天量</p>
-        <div class="buy" data-buy="lutein"><div><p class="price num"><small>$</small>24.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="lutein" aria-label="加入 trunature 叶黄素 + 玉米黄质">+</button></div></div>
+        <div class="buy" data-buy="lutein"><div><p class="price num"><small>约 ¥</small>167</p><p class="usd">美国官网 $24.99</p></div><button type="button" class="plus" data-d="1" data-id="lutein" aria-label="加入 trunature 叶黄素 + 玉米黄质">+</button></div></div>
     </article>
     <article class="item" data-open="wg-eye" role="button" tabindex="0" aria-label="Walgreens 护眼片（含叶黄素）">
       <div class="pic"><img src="img/wg-eye-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">21</span>Walgreens 护眼片（含叶黄素）</h3><p class="en2">Walgreens Eye Health Ocutabs with Lutein</p><p class="fn">叶黄素 2mg + 维生素 A、C、E</p><p class="spec">120 片</p>
-        <div class="buy" data-buy="wg-eye"><div><p class="price num"><small>$</small>14.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="wg-eye" aria-label="加入 Walgreens 护眼片（含叶黄素）">+</button></div></div>
+        <div class="buy" data-buy="wg-eye"><div><p class="price num"><small>约 ¥</small>100</p><p class="usd">美国官网 $14.99</p></div><button type="button" class="plus" data-d="1" data-id="wg-eye" aria-label="加入 Walgreens 护眼片（含叶黄素）">+</button></div></div>
     </article>
     <article class="item" data-open="kroger-eye" role="button" tabindex="0" aria-label="Kroger 护眼 + 叶黄素">
       <div class="pic"><img src="img/kroger-eye-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">22</span>Kroger 护眼 + 叶黄素</h3><p class="en2">Kroger Eye Health &amp; Lutein</p><p class="fn">护眼维生素矿物质 + 叶黄素</p><p class="spec">120 片</p>
-        <div class="buy" data-buy="kroger-eye"><div><p class="price num"><small>$</small>12.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="kroger-eye" aria-label="加入 Kroger 护眼 + 叶黄素">+</button></div></div>
+        <div class="buy" data-buy="kroger-eye"><div><p class="price num"><small>约 ¥</small>87</p><p class="usd">美国官网 $12.99</p></div><button type="button" class="plus" data-d="1" data-id="kroger-eye" aria-label="加入 Kroger 护眼 + 叶黄素">+</button></div></div>
     </article></div></section><section class="grp" id="g7" data-g="7"><h2>补钙<span>2 款</span></h2><div class="list">
     <article class="item" data-open="calcium" role="button" tabindex="0" aria-label="Walgreens 钙 + 维生素 D">
       <div class="pic"><img src="img/calcium-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">23</span>Walgreens 钙 + 维生素 D</h3><p class="en2">Walgreens Calcium with Vitamin D</p><p class="fn">每片钙 600mg + 维生素 D 400IU</p><p class="spec">200 片</p>
-        <div class="buy" data-buy="calcium"><div><p class="price num"><small>$</small>14.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="calcium" aria-label="加入 Walgreens 钙 + 维生素 D">+</button></div></div>
+        <div class="buy" data-buy="calcium"><div><p class="price num"><small>约 ¥</small>100</p><p class="usd">美国官网 $14.99</p></div><button type="button" class="plus" data-d="1" data-id="calcium" aria-label="加入 Walgreens 钙 + 维生素 D">+</button></div></div>
     </article>
     <article class="item" data-open="topcare-cal" role="button" tabindex="0" aria-label="TopCare 钙 + 维生素 D3">
       <div class="pic"><img src="img/topcare-cal-official.jpg" alt="" loading="lazy"></div>
@@ -330,7 +346,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <article class="item" data-open="kids-probiotic" role="button" tabindex="0" aria-label="Walgreens 儿童益生菌咀嚼片">
       <div class="pic"><img src="img/kids-probiotic-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">25</span>Walgreens 儿童益生菌咀嚼片</h3><p class="en2">Walgreens free+pure Children's Probiotic Chewables</p><p class="fn">每天 1 片，支持消化和免疫</p><p class="spec">30 片 · 葡萄味</p>
-        <div class="buy" data-buy="kids-probiotic"><div><p class="price num"><small>$</small>22.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="kids-probiotic" aria-label="加入 Walgreens 儿童益生菌咀嚼片">+</button></div></div>
+        <div class="buy" data-buy="kids-probiotic"><div><p class="price num"><small>约 ¥</small>154</p><p class="usd">美国官网 $22.99</p></div><button type="button" class="plus" data-d="1" data-id="kids-probiotic" aria-label="加入 Walgreens 儿童益生菌咀嚼片">+</button></div></div>
     </article>
     <article class="item" data-open="mega-teen" role="button" tabindex="0" aria-label="GNC 青少年复合维生素 Mega Teen">
       <div class="pic"><img src="img/mega-teen-official.jpg" alt="" loading="lazy"></div>
@@ -340,12 +356,12 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <article class="item" data-open="b12" role="button" tabindex="0" aria-label="Member's Mark 维生素 B12 5000mcg">
       <div class="pic"><img src="img/b12-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">27</span>Member's Mark 维生素 B12 5000mcg</h3><p class="en2">Member's Mark Vitamin B12 5000 mcg Quick Dissolve</p><p class="fn">甲钴胺 B12，舌下速溶，一瓶吃 10 个月</p><p class="spec">300 片 · 每天 1 片 · 樱桃味</p>
-        <div class="buy" data-buy="b12"><div><p class="price num"><small>$</small>18.98</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="b12" aria-label="加入 Member's Mark 维生素 B12 5000mcg">+</button></div></div>
+        <div class="buy" data-buy="b12"><div><p class="price num"><small>约 ¥</small>127</p><p class="usd">美国官网 $18.98</p></div><button type="button" class="plus" data-d="1" data-id="b12" aria-label="加入 Member's Mark 维生素 B12 5000mcg">+</button></div></div>
     </article></div></section><section class="grp" id="g10" data-g="10"><h2>益生菌<span>1 款</span></h2><div class="list">
     <article class="item" data-open="probiotic" role="button" tabindex="0" aria-label="Walgreens 超级益生菌">
       <div class="pic"><img src="img/probiotic-official.jpg" alt="" loading="lazy"></div>
       <div><h3><span class="no">28</span>Walgreens 超级益生菌</h3><p class="en2">Walgreens Super Probiotic</p><p class="fn">每粒 200 亿活菌，3 种菌株</p><p class="spec">30 粒 · 每天 1 粒</p>
-        <div class="buy" data-buy="probiotic"><div><p class="price num"><small>$</small>19.99</p><p class="usd">美国官网价</p></div><button type="button" class="plus" data-d="1" data-id="probiotic" aria-label="加入 Walgreens 超级益生菌">+</button></div></div>
+        <div class="buy" data-buy="probiotic"><div><p class="price num"><small>约 ¥</small>134</p><p class="usd">美国官网 $19.99</p></div><button type="button" class="plus" data-d="1" data-id="probiotic" aria-label="加入 Walgreens 超级益生菌">+</button></div></div>
     </article></div></section></main>
   </div>
   <p class="fine" id="jserr" hidden></p>
@@ -359,7 +375,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     </div>
   </section>
 
-  <p class="fine">页面价格就是美国官网原价，运费、邮费不另加，人民币按当天汇率算。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
+  <p class="fine">页面人民币价格按美国官网原价、1 美元≈6.7 元估算，运费、邮费不另加，最终以下单当天汇率为准。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。官网价查于 2026-12-03。</p>
   
 </div>
 
@@ -377,7 +393,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 
 <script>
 {
-const FX = 7.1, SHIP_LB = 6, CLEAR = 1, TAX = 0.13;
+const FX = 6.7, SHIP_LB = 6, CLEAR = 1, TAX = 0.13;
 /* usd: 官网价（null = 询价）；fn: 一句话功能；lb: 估重（磅）；stock: 内部参考，页面不显示 */
 const P = [
   {id:"megamen",cat:"男士",bl:"GNC",name:"GNC 男士运动复合维生素",en:"GNC Mega Men Sport Multivitamin",spec:"90 粒 · 45 天量",fn:"男士多维，支持运动表现和肌肉功能",usd:34.99,lb:0.5,stock:5,img:"img/megamen-official.jpg",for:"运动、健身的男士",use:"每天 2 粒，随餐",what:"包装写明：男士运动型复合维生素，支持运动表现、肌肉功能、抗氧化。缓释配方。",q:["缓释配方"]},
@@ -429,7 +445,7 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("
 
 const priceHTML = p => p.usd == null
   ? `<p class="price ask">微信问</p><p class="usd">价格核对中</p>`
-  : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网价</p>`;
+  : `<p class="price num"><small>约 ¥</small>${cny(p)}</p><p class="usd">美国官网 $${p.usd.toFixed(2)}</p>`;
 const ctlHTML = p => { const q = cart[p.id] || 0; return q
   ? `<div class="stp"><button type="button" data-d="-1" data-id="${p.id}" aria-label="减少">−</button><output>${q}</output><button type="button" data-d="1" data-id="${p.id}" aria-label="增加">+</button></div>`
   : `<button type="button" class="plus" data-d="1" data-id="${p.id}" aria-label="加入 ${esc(p.name)}">+</button>`; };
@@ -468,7 +484,7 @@ function openSheet(id) {
     <img class="himg" src="${esc(p.img)}" alt="${esc(p.name)}">
     <div class="sb">
       <p class="bd">${NO[p.id]} 号 · ${esc(p.bl)}</p><h3>${esc(p.name)}</h3><p class="en">${esc(p.en)} · ${esc(p.spec)}</p>
-      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">官网价核对中</p>` : `<p class="price num"><small>$</small>${p.usd.toFixed(2)}</p><p class="usd">美国官网原价 · 人民币按当天汇率</p>`}</div>
+      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">官网价核对中</p>` : `<p class="price num"><small>约 ¥</small>${cny(p)}</p><p class="usd">美国官网原价 $${p.usd.toFixed(2)} · 按 1 美元≈${FX} 元估算，以下单当天汇率为准</p>`}</div>
       <dl class="kv"><div><dt>包装说明</dt><dd>${esc(p.what)}</dd></div><div><dt>适合</dt><dd>${esc(p.for)}</dd></div><div><dt>吃法</dt><dd>${esc(p.use)}</dd></div>${brandOf(p) ? `<div><dt>品牌</dt><dd>${esc(brandOf(p))}</dd></div>` : ""}</dl>
       <div class="qa">${p.q.concat(["美国原装未拆封"]).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     </div>
@@ -504,14 +520,15 @@ async function makeCard(items, extra = []) {
     ctx.fillStyle = "#6e6e73"; ctx.font = `24px ${F}`; ctx.fillText(wrapText(ctx, p.spec, mw)[0], x, y + 42 + lines.length * 42 + 4);
     ctx.fillStyle = "#1d1d1f"; ctx.font = `600 32px ${F}`; ctx.fillText("× " + q, x, y + 168);
     ctx.textAlign = "right"; ctx.font = `bold 34px ${F}`;
-    ctx.fillText(p.usd == null ? "待问价" : "官网 $" + p.usd.toFixed(2), W - PAD, y + 168);
+    ctx.fillText(p.usd == null ? "待问价" : "约 ¥" + cny(p) * q, W - PAD, y + 168);
+    if (p.usd != null) { total += cny(p) * q; ctx.font = `22px ${F}`; ctx.fillStyle = "#6e6e73"; ctx.fillText("官网 $" + p.usd.toFixed(2) + (q > 1 ? " × " + q : ""), W - PAD, y + 128); ctx.fillStyle = "#1d1d1f"; } else ask = true;
     ctx.textAlign = "left";
     y += ROW;
     ctx.fillStyle = "#e5e5ea"; ctx.fillRect(PAD, y - 20, W - PAD * 2, 2);
   }
   if (items.length) {
-    ctx.fillStyle = "#6e6e73"; ctx.font = `30px ${F}`; ctx.fillText(`共 ${n} 件`, PAD, y + 56);
-    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.textAlign = "right"; ctx.fillText("按官网价 · 当天汇率", W - PAD, y + 60); ctx.textAlign = "left";
+    ctx.fillStyle = "#6e6e73"; ctx.font = `30px ${F}`; ctx.fillText(`共 ${n} 件 · 当天汇率为准`, PAD, y + 56);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 46px ${F}`; ctx.textAlign = "right"; ctx.fillText(total ? "约 ¥" + total + (ask ? " 起" : "") : "价格待问", W - PAD, y + 60); ctx.textAlign = "left";
     y += footH;
   }
   if (extra.length) {
@@ -519,8 +536,8 @@ async function makeCard(items, extra = []) {
     ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（同样按官网价）", PAD + 4, y + 56);
     ctx.font = `30px ${F}`; exLines.forEach((l, i) => ctx.fillText(l, PAD + 4, y + 110 + i * LH));
   }
-  lastText = "我想要这些：\n" + items.map(([p, q]) => `· ${NO[p.id]} 号 ${p.name}（${p.spec}）× ${q}${p.usd == null ? "，待问价" : `，官网 $${p.usd.toFixed(2)}`}`).join("\n")
-    + (items.length ? `\n共 ${n} 件，按官网价、当天汇率` : "")
+  lastText = "我想要这些：\n" + items.map(([p, q]) => `· ${NO[p.id]} 号 ${p.name}（${p.spec}）× ${q}${p.usd == null ? "，待问价" : `，官网 $${p.usd.toFixed(2)}，约 ¥${cny(p) * q}`}`).join("\n")
+    + (items.length ? `\n共 ${n} 件，合计约 ¥${total}${ask ? " 起" : ""}（按官网价，当天汇率为准）` : "")
     + (extra.length ? `\n另外想要（同样按官网价）：\n` + extra.map(s => "· " + s).join("\n") : "");
   $("#shareImg").src = c.toDataURL("image/png");
   lastBlob = await new Promise(r => c.toBlob(r, "image/png"));
@@ -548,7 +565,42 @@ $("#mask").addEventListener("click", closeSheet);
 $("#send").addEventListener("click", () => { const items = P.filter(p => cart[p.id]).map(p => [p, cart[p.id]]); if (!items.length && !reqLines().length) { toast("先点 + 选产品，或写下想要的"); return; } makeCard(items, reqLines()); });
 const norm = s => String(s).toLowerCase().replace(/[\s\-·・,，、/()（）]+/g, "");
 const HAY = {}; for (const p of P) HAY[p.id] = norm([NO[p.id] + "号", p.name, p.en, p.bl, p.fn, p.spec, p.what, p.for, CT[p.cat], p.cat].join(" "));
+const WHO = [
+  {k:"上班族", t:"常看屏幕、加班、外卖多的人，常见做法是<b>一瓶复合维生素打底</b>，再按需要加<b>鱼油</b>、<b>叶黄素</b>（护眼）、<b>B12</b>（素食或常觉得累）、<b>益生菌</b>；偶尔睡不好、倒时差的人会备<b>褪黑素</b>。", ids:["megamen","women-active","mm-women","fish-omega","lutein","b12","probiotic","mel3"], sets:[{n:"入门",l:"鱼油 + 叶黄素",ids:["fish-omega","lutein"]},{n:"全面 · 女",l:"女士多维 + 鱼油 + 叶黄素",ids:["women-active","fish-omega","lutein"]},{n:"全面 · 男",l:"男士多维 + 鱼油 + 叶黄素",ids:["megamen","fish-omega","lutein"]}]},
+  {k:"中老年", t:"中老年人常问的是<b>钙 + 维生素 D</b>（骨骼）、<b>辅酶 Q10</b>（心脏）、<b>鱼油</b>、<b>护眼</b>和 <b>B12</b>。正在吃药、有慢病的，买之前请先问医生。", ids:["calcium","topcare-cal","coq100-90","coq100-180","coq200","fish-omega-210","fish-joint","wg-eye","kroger-eye","b12"], sets:[{n:"入门",l:"钙 + D、辅酶 Q10",ids:["calcium","coq100-90"]},{n:"全面",l:"钙 + D、辅酶 Q10、鱼油、护眼、B12",ids:["calcium","coq100-90","fish-omega","wg-eye","b12"]}]},
+  {k:"备孕孕期", t:"孕期复合维生素一般含<b>叶酸</b>、<b>DHA</b>、<b>铁</b>，一天一粒，备孕就可以开始吃。选一款就够，不要几款叠着吃；具体请听产检医生的。", ids:["eq-oneday","eq-prenatal","upup-prenatal"], sets:[{n:"一瓶就够",l:"Equate 孕期每日一粒（叶酸 + DHA + 铁）",ids:["eq-oneday"]},{n:"想加胆碱",l:"up&up 孕期多维 + 胆碱组合装",ids:["upup-prenatal"]}]},
+  {k:"儿童", t:"小朋友常选<b>益生菌咀嚼片</b>，青少年有专门的<b>复合维生素</b>。剂量按瓶身年龄说明，清单里没有的儿童款也可以写下来。", ids:["kids-probiotic","mega-teen"], sets:[{n:"小朋友",l:"儿童益生菌咀嚼片",ids:["kids-probiotic"]}]},
+  {k:"女士", t:"女士多维按生活方式选：<b>活力款</b>适合爱运动、忙碌的，<b>山姆款</b>一天一片、一瓶吃大半年，<b>代谢款</b>适合关注血糖的。", ids:["women-active","women-active-180","women-diabetic","mm-women"], sets:[{n:"省心",l:"山姆女士多维，一天一片吃大半年",ids:["mm-women"]},{n:"全面",l:"女士活力多维 + 鱼油 + 叶黄素",ids:["women-active","fish-omega","lutein"]}]},
+  {k:"男士", t:"男士常选<b>运动多维</b>打底，另有<b>玛卡</b>。", ids:["megamen","maca"], sets:[{n:"打底",l:"男士运动多维 + 鱼油",ids:["megamen","fish-omega"]},{n:"加玛卡",l:"男士运动多维 + 玛卡",ids:["megamen","maca"]}]}
+];
+let who = -1;
+$("#chips").innerHTML = WHO.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="false">${w.k}</button>`).join("");
+function setWho(i) {
+  who = i;
+  document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === i)));
+  const w = WHO[i];
+  $("#whotip").hidden = !w; if (w) $("#whotip").innerHTML = `<p class="wt">${w.t}</p><p class="sh">不知道选哪个？直接拿一套：</p>` + w.sets.map((x, j) => { const sum = x.ids.reduce((a, id) => a + cny(byId(id)), 0); return `<div class="set"><div><b>${x.n}</b><span>${x.l}</span><em>${x.ids.map(id => NO[id] + " 号").join(" + ")} · 约 ¥${sum}</em></div><button type="button" data-set="${j}">整套加入</button></div>`; }).join("") + `<p class="sn">保健品不是药，仅供参考；正在吃药或有慢病的，先问医生。</p>`;
+  document.body.classList.toggle("searching", !!w);
+  document.querySelectorAll(".item").forEach(el => el.classList.toggle("hide", !!w && !w.ids.includes(el.dataset.open)));
+  document.querySelectorAll(".grp").forEach(g => g.classList.toggle("hide", !g.querySelector(".item:not(.hide)")));
+  $("#qcount").hidden = !w; if (w) $("#qcount").textContent = `${w.k}常选 ${w.ids.length} 款`;
+  $("#none").hidden = true;
+}
+$("#whotip").addEventListener("click", e => {
+  const b = e.target.closest("[data-set]"); if (!b || who < 0) return;
+  const x = WHO[who].sets[Number(b.dataset.set)];
+  for (const id of x.ids) if (!cart[id]) setQty(id, 1);
+  toast(`已加入 ${x.ids.length} 件，点右下角「发清单」就行`);
+});
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-w]"); if (!b) return;
+  const i = Number(b.dataset.w);
+  $("#q").value = ""; $("#qx").hidden = true;
+  setWho(who === i ? -1 : i);
+  $("#who").scrollIntoView({block: "start"});
+});
 function search(raw) {
+  if (who >= 0) setWho(-1);
   const q = norm(raw);
   document.body.classList.toggle("searching", !!q);
   $("#qx").hidden = !raw;
