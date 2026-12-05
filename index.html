@@ -177,7 +177,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
 (() => {
   const H = 1058768108; /* 口令的哈希，换口令时一起换 */
   const h = s => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { x ^= b; x = Math.imul(x, 0x01000193) >>> 0; } return x; };
-  const open = () =>
+  const open = () => document.body.classList.remove("locked");
   try { if (localStorage.getItem("sp-gate") === String(H)) open(); } catch (e) {}
   document.getElementById("gf").addEventListener("submit", e => {
     e.preventDefault();
