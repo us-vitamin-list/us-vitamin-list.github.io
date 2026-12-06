@@ -6,33 +6,49 @@
 <meta name="robots" content="noindex,nofollow">
 <title>库存查询</title>
 <style>
-:root{--ink:#1d1d1f;--ink2:#3a3a3c;--mute:#6e6e73;--line:#e5e5ea;--wx:#07c160;--save:#07a352}
+:root{--ink:#1d1d1f;--ink2:#3a3a3c;--mute:#6e6e73;--line:#ececf0;--wx:#07c160;--ok:#07a352;--okb:#e3f6ea;--low:#c2410c;--lowb:#fff0e3;--out:#d70015;--outb:#ffe8ea}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:var(--ink);-webkit-text-size-adjust:100%}
-.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:24px;margin:8px 0 2px}
-.sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
-.q{display:flex;gap:8px;position:sticky;top:0;background:#f5f5f7;padding:8px 0;z-index:2}
-.q input{flex:1;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;background:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 60px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 2px 10px}
+h1{font-size:24px;margin:0}
+.upd{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat{border:0;border-radius:14px;background:#fff;padding:10px 4px 9px;text-align:center;color:var(--ink);font:inherit;cursor:pointer;border:2px solid transparent}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--mute)}
+.stat.ok b{color:var(--ok)}.stat.out b{color:var(--out)}.stat.sum{cursor:default}
+.stat[aria-pressed="true"]{border-color:var(--ink)}
+.q{position:sticky;top:0;background:#f5f5f7;padding:10px 0 8px;z-index:3}
+.q input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;background:#fff}
 .q input:focus{outline:none;border-color:var(--wx)}
-.sum{font-size:13px;color:var(--mute);margin:6px 2px 10px}
+.hint{font-size:12.5px;color:var(--mute);margin:2px 2px 0}
+.grp h2{font-size:15px;margin:16px 4px 6px;color:var(--ink2)}.grp h2 span{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
 .list{background:#fff;border-radius:16px;overflow:hidden}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);width:100%;border-left:0;border-right:0;border-bottom:0;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .row:first-child{border-top:0}
-.no{font-weight:800;font-size:15px;color:var(--save);background:#e3f6ea;border-radius:8px;text-align:center;padding:4px 0}
-.nm b{display:block;font-size:15.5px;line-height:1.35}
-.nm small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
-.st{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
-.st b{display:block;font-size:22px;color:var(--ink);line-height:1.1}
-.row.zero .st b{color:#d70015}
-.empty{padding:24px;text-align:center;color:var(--mute)}
-.foot{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.6}
+.row:active{background:#f7f7f9}
+.pic{width:52px;height:52px;border-radius:10px;background:#f5f5f7;display:grid;place-items:center;overflow:hidden}
+.pic img{width:46px;height:46px;object-fit:contain;mix-blend-mode:multiply}
+.nm{min-width:0}
+.nm b{display:block;font-size:15px;line-height:1.35}
+.no{display:inline-block;min-width:24px;text-align:center;font-size:12.5px;font-weight:800;color:var(--ok);background:var(--okb);border-radius:6px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.nm small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{font-size:13px;color:var(--ink2);margin-top:2px}.pr i{font-style:normal;color:var(--mute)}
+.st{text-align:center;min-width:58px;border-radius:12px;padding:6px 6px 5px}
+.st b{display:block;font-size:20px;line-height:1.05}
+.st span{font-size:11.5px;font-weight:600}
+.st.ok{background:var(--okb);color:var(--ok)}.st.low{background:var(--lowb);color:var(--low)}.st.out{background:var(--outb);color:var(--out)}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);background:#fff;border-radius:16px;margin-top:8px}
+.foot{font-size:12.5px;color:var(--mute);margin:16px 4px 0;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(29,29,31,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:8;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .gate{position:fixed;inset:0;background:#f5f5f7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:9}
 .gate h2{margin:0 0 4px;font-size:22px}.gate p{margin:0 0 16px;color:var(--mute);font-size:14px}
 .gate form{display:flex;gap:8px;width:100%;max-width:320px}
 .gate input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;text-align:center}
 .gate button{border:0;border-radius:12px;background:var(--wx);color:#fff;font-weight:700;font-size:16px;padding:0 18px}
-.gate .err{color:#d70015;font-size:13.5px;min-height:1.2em;margin-top:10px}
+.gate .err{color:var(--out);font-size:13.5px;min-height:1.2em;margin-top:10px}
 body.ok .gate{display:none}
 </style>
 </head>
@@ -41,13 +57,14 @@ body.ok .gate{display:none}
   <form id="gf"><input id="gi" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="口令"><button type="submit">进入</button></form>
   <div class="err" id="ge" role="alert"></div></div>
 <div class="wrap">
-  <h1>库存查询</h1>
-  <p class="sub">输入编号（如 12）或产品名关键词。编号和对外清单上的一致。</p>
-  <div class="q"><input id="q" type="search" placeholder="输入编号或名称，如 12 / 鱼油 / Q10" autocomplete="off" aria-label="查询"></div>
-  <p class="sum" id="sum">加载中…</p>
-  <div class="list" id="list"></div>
-  <p class="foot" id="foot"></p>
+  <div class="top"><h1>库存查询</h1><span class="upd" id="upd"></span></div>
+  <div class="stats" id="stats"></div>
+  <div class="q"><input id="q" type="search" placeholder="输入编号或名称，如 15 / 鱼油 / Q10" autocomplete="off" aria-label="查询">
+    <p class="hint">点任一产品，自动复制一句回复，可直接粘贴到微信。</p></div>
+  <div id="list"><div class="empty">加载中…</div></div>
+  <p class="foot">绿色 = 有货，数字是现有件数；红色 = 售完。点上面的「有货款」「售完款」可以只看这一类。<br>编号和发给朋友的清单、长图一致。价格按美国标价、1 美元≈6.7 元估算，以下单当天汇率为准。<br>数字以实物为准，有出入请告诉更新库存的人。</p>
 </div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (() => {
   const H = 4209747845; /* 内部口令的哈希 */
@@ -56,7 +73,7 @@ body.ok .gate{display:none}
   try { if (localStorage.getItem("st-gate") === String(H)) ok(); } catch (e) {}
   document.getElementById("gf").addEventListener("submit", e => {
     e.preventDefault();
-    if (h(document.getElementById("gi").value.trim()) === H) { try { localStorage.setItem("st-gate", String(H)); } catch (x) {} ok(); document.getElementById("q").focus(); }
+    if (h(document.getElementById("gi").value.trim()) === H) { try { localStorage.setItem("st-gate", String(H)); } catch (x) {} ok(); }
     else document.getElementById("ge").textContent = "口令不对";
   });
 })();
@@ -68,17 +85,43 @@ const parse = t => { const rows = []; let r = [], f = "", q = false;
     if (q) { if (c === '"' && t[i+1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
     else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i+1] === "\n") i++; r.push(f); f = ""; if (r.some(v => v !== "")) rows.push(r); r = []; } else f += c; }
   if (f || r.length) { r.push(f); rows.push(r); } return rows; };
-let D = [];
+const lvl = n => n <= 0 ? "out" : "ok";
+const LBL = { ok: "件有货", out: "售完" };
+let D = [], F = "all";
+const price = d => d.cny ? `约 ¥${d.cny} <i>· 美国价 $${d.usd}</i>` : `<i>价格：微信问</i>`;
+const row = d => { const l = lvl(d.n);
+  return `<button type="button" class="row" data-no="${esc(d.no)}"><span class="pic">${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : ""}</span>
+  <span class="nm"><b><span class="no">${esc(d.no)}</span>${esc(d.name)}</b><small>${esc(d.spec)} · ${esc(d.en)}</small><span class="pr">${price(d)}</span></span>
+  <span class="st ${l}"><b>${l === "out" ? "0" : d.n}</b><span>${LBL[l]}</span></span></button>`; };
 const draw = () => {
   const k = $("#q").value.trim().toLowerCase();
-  const hit = !k ? D : /^\d+$/.test(k) ? D.filter(d => d.no === k) : D.filter(d => (d.name + " " + d.en).toLowerCase().includes(k));
-  $("#list").innerHTML = hit.length ? hit.map(d => `<div class="row${d.n <= 0 ? " zero" : ""}"><span class="no">${esc(d.no)}</span><div class="nm"><b>${esc(d.name)}</b><small>${esc(d.en)} · ${esc(d.spec)}</small></div><div class="st"><b>${d.n}</b>${d.n <= 0 ? "已售完" : "件"}</div></div>`).join("") : `<div class="empty">没找到「${esc(k)}」，换个关键词试试</div>`;
-  const tot = D.reduce((a, d) => a + Math.max(0, d.n), 0);
-  $("#sum").textContent = k ? `找到 ${hit.length} 款` : `共 ${D.length} 款 · 现货合计 ${tot} 件 · 售完 ${D.filter(d => d.n <= 0).length} 款`;
+  let hit = !k ? D : /^\d+$/.test(k) ? D.filter(d => d.no === k) : D.filter(d => (d.name + " " + d.en + " " + d.cat).toLowerCase().includes(k));
+  if (F !== "all") hit = hit.filter(d => lvl(d.n) === F);
+  if (!hit.length) { $("#list").innerHTML = `<div class="empty">${k ? `没找到「${esc(k)}」，换个编号或关键词试试` : "这一类目前没有产品"}</div>`; return; }
+  if (k || F !== "all") { $("#list").innerHTML = `<div class="list">${hit.map(row).join("")}</div>`; return; }
+  const cats = [...new Set(hit.map(d => d.cat))];
+  $("#list").innerHTML = cats.map(c => { const ps = hit.filter(d => d.cat === c);
+    return `<section class="grp"><h2>${esc(c)}<span>${ps.length} 款 · ${ps.reduce((a, d) => a + Math.max(0, d.n), 0)} 件</span></h2><div class="list">${ps.map(row).join("")}</div></section>`; }).join("");
 };
-fetch("stock.csv?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; const lm = r.headers.get("last-modified"); if (lm) $("#foot").textContent = "库存表更新于 " + new Date(lm).toLocaleString("zh-CN", { hour12: false }) + "。数字以实物为准，有出入请告诉更新的人。"; return r.text(); })
-  .then(t => { D = parse(t).slice(1).map(r => ({ no: r[0], name: r[1], en: r[2], spec: r[3], n: Number(r[4]) || 0 })); draw(); })
-  .catch(() => { $("#sum").textContent = "库存表没加载出来，刷新再试"; });
+const stats = () => {
+  const c = { all: D.length, ok: 0, out: 0 }; D.forEach(d => c[lvl(d.n)]++); const tot = D.reduce((a, d) => a + Math.max(0, d.n), 0);
+  $("#stats").innerHTML = [["all", "全部款", c.all], ["ok", "有货款", c.ok], ["out", "售完款", c.out], ["sum", "现货总件数", tot]]
+    .map(([k, t, v]) => `<button type="button" class="stat ${k}" data-f="${k}" aria-pressed="${F === k}"><b>${v}</b><span>${t}</span></button>`).join("");
+};
+$("#stats").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b || b.dataset.f === "sum") return; F = F === b.dataset.f && F !== "all" ? "all" : b.dataset.f; stats(); draw(); });
+let tt;
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); };
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest(".row"); if (!b) return; const d = D.find(x => x.no === b.dataset.no); if (!d) return;
+  const l = lvl(d.n);
+  const txt = `${d.no} 号 ${d.name}（${d.spec}）：${l === "out" ? "目前售完" : `现货 ${d.n} 件`}${d.cny ? `，约 ¥${d.cny}` : ""}`;
+  const done = () => toast("已复制：" + txt);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => { prompt("复制这句：", txt); });
+  else prompt("复制这句：", txt);
+});
+fetch("stock.csv?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; const lm = r.headers.get("last-modified"); if (lm) { const d = new Date(lm); $("#upd").textContent = `更新于 ${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; } return r.text(); })
+  .then(t => { D = parse(t).slice(1).map(r => ({ no: r[0], cat: r[1], name: r[2], en: r[3], spec: r[4], usd: r[5], cny: r[6], n: Number(r[7]) || 0, img: r[8] })); stats(); draw(); })
+  .catch(() => { $("#list").innerHTML = `<div class="empty">库存表没加载出来，刷新再试</div>`; });
 $("#q").addEventListener("input", draw);
 </script>
 </body>

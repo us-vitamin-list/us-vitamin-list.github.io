@@ -1,33 +1,33 @@
-﻿编号,产品,英文名,规格,库存
-1,GNC 男士运动复合维生素,GNC Mega Men Sport Multivitamin,90 粒 · 45 天量,5
-2,GNC 男士玛卡,GNC Men's Maca Man,60 粒素食片 · 20 天量,1
-3,GNC 女士复合维生素 · 活力款,GNC Women's Ultra Mega Active,90 粒 · 45 天量,4
-4,GNC 女士复合维生素 · 活力款 · 大盒,GNC Women's Active Multivitamin,180 粒 · 90 天量,1
-5,GNC 女士复合维生素 · 代谢款,GNC Women's Multivitamin Diabetic Support,90 粒 · 45 天量,1
-6,Member's Mark 进阶女士复合维生素,Member's Mark Advanced Women's Multivitamin,275 片 · 每天 1 片,1
-7,GNC 三倍浓度鱼油 + 关节,GNC Triple Strength Fish Oil Plus Joint,60 粒 · 30 天量,1
-8,GNC 三倍浓度鱼油 + 白藜芦醇,GNC Triple Strength Fish Oil Plus Resveratrol,60 粒 · 60 天量,2
-9,GNC 三倍浓度鱼油 Ultra,GNC Omega Triple Strength Fish Oil Ultra,30 粒 · 30 天量,1
-10,GNC 三倍浓度鱼油 Ultra · 大瓶,GNC Omega Triple Strength Fish Oil Ultra,210 粒 · 210 天量,1
-11,Herbalife 南极磷虾油胶囊,Herbalife Krill Shield / Tri-Shield,30 粒 · 繁体中文版包装,2
-12,Walgreens 辅酶 Q10 200mg,Walgreens CoQ-10 200 mg per serving,90 粒软胶囊,1
-13,Walgreens 辅酶 Q10 100mg,Walgreens CoQ-10 100 mg,180 粒软胶囊 · 半年量,1
-14,Walgreens 辅酶 Q10 100mg,Walgreens CoQ-10 100 mg,90 粒软胶囊 · 3 个月量,1
-15,Member's Mark 辅酶 Q10 200mg,Member's Mark CoQ10 200 mg,180 粒软胶囊 · 半年量,1
-16,GNC 褪黑素 3mg,GNC Melatonin 3 mg,60 片 · 60 天量,1
-17,GNC 褪黑素 5mg,GNC Melatonin 5 mg,60 片 · 60 天量,1
-18,Equate 孕期每日一粒,Equate One Daily Prenatal,60 粒 · 2 个月量,2
-19,Equate 孕期维生素（叶酸 + DHA）,Equate Prenatal Folic Acid + DHA,100 粒软胶囊,4
-20,up&up 孕期复合维生素组合装,up&up Prenatal Daily Multivitamin Combo,30 粒软胶囊 + 30 片胆碱,1
-21,trunature 叶黄素 + 玉米黄质,trunature Vision Complex Lutein & Zeaxanthin,140 粒软胶囊 · 140 天量,1
-22,Walgreens 护眼片（含叶黄素）,Walgreens Eye Health Ocutabs with Lutein,120 片,1
-23,Kroger 护眼 + 叶黄素,Kroger Eye Health & Lutein,120 片,1
-24,Walgreens 钙 + 维生素 D,Walgreens Calcium with Vitamin D,200 片,1
-25,TopCare 钙 + 维生素 D3,TopCare Calcium 600 mg with Vitamin D3,500 片 · 大瓶装,1
-26,GNC 钙镁 D3 · Calcimate Plus,GNC Calcimate Plus 800 mg with Magnesium & Vitamin D-3,240 片 · 60 天量,1
-27,GNC 柠檬酸钙 1000mg,GNC Calcium Citrate 1000 mg,180 片素食片 · 45 天量,1
-28,Walgreens 儿童益生菌咀嚼片,Walgreens free+pure Children's Probiotic Chewables,30 片 · 葡萄味,1
-29,GNC 青少年复合维生素 Mega Teen,GNC Milestones Mega Teen Multivitamin,90 片,1
-30,Member's Mark 维生素 B12 5000mcg,Member's Mark Vitamin B12 5000 mcg Quick Dissolve,300 片 · 每天 1 片 · 樱桃味,1
-31,Member's Mark 维生素 D3 2000IU,Member's Mark Vitamin D3 50 mcg (2000 IU),400 粒软胶囊 · 每天 1 粒,1
-32,Walgreens 超级益生菌,Walgreens Super Probiotic,30 粒 · 每天 1 粒,1
+﻿编号,分类,产品,英文名,规格,美国价,约人民币,库存,图片
+1,男女基础,GNC 男士运动复合维生素,GNC Mega Men Sport Multivitamin,90 粒 · 45 天量,34.99,234,5,img/megamen-official.jpg
+2,男女基础,GNC 男士玛卡,GNC Men's Maca Man,60 粒素食片 · 20 天量,36.99,248,1,img/maca-official.jpg
+3,男女基础,GNC 女士复合维生素 · 活力款,GNC Women's Ultra Mega Active,90 粒 · 45 天量,34.99,234,4,img/women-active-official.jpg
+4,男女基础,GNC 女士复合维生素 · 活力款 · 大盒,GNC Women's Active Multivitamin,180 粒 · 90 天量,47.99,322,1,img/women-active-180-official.jpg
+5,男女基础,GNC 女士复合维生素 · 代谢款,GNC Women's Multivitamin Diabetic Support,90 粒 · 45 天量,34.99,234,1,img/women-diabetic-official.jpg
+6,男女基础,Member's Mark 进阶女士复合维生素,Member's Mark Advanced Women's Multivitamin,275 片 · 每天 1 片,13.34,89,1,img/mm-women-official.jpg
+7,鱼油,GNC 三倍浓度鱼油 + 关节,GNC Triple Strength Fish Oil Plus Joint,60 粒 · 30 天量,34.99,234,1,img/fish-joint-official.jpg
+8,鱼油,GNC 三倍浓度鱼油 + 白藜芦醇,GNC Triple Strength Fish Oil Plus Resveratrol,60 粒 · 60 天量,,,2,img/fish-resv-official.jpg
+9,鱼油,GNC 三倍浓度鱼油 Ultra,GNC Omega Triple Strength Fish Oil Ultra,30 粒 · 30 天量,24.99,167,1,img/fish-omega-official.jpg
+10,鱼油,GNC 三倍浓度鱼油 Ultra · 大瓶,GNC Omega Triple Strength Fish Oil Ultra,210 粒 · 210 天量,79.99,536,1,img/fish-omega-official.jpg
+11,鱼油,Herbalife 南极磷虾油胶囊,Herbalife Krill Shield / Tri-Shield,30 粒 · 繁体中文版包装,57.00,382,2,img/krill-official.jpg
+12,心脏健康,Walgreens 辅酶 Q10 200mg,Walgreens CoQ-10 200 mg per serving,90 粒软胶囊,49.99,335,1,img/coq200-official.jpg
+13,心脏健康,Walgreens 辅酶 Q10 100mg,Walgreens CoQ-10 100 mg,180 粒软胶囊 · 半年量,56.99,382,1,img/coq100-180-official.jpg
+14,心脏健康,Walgreens 辅酶 Q10 100mg,Walgreens CoQ-10 100 mg,90 粒软胶囊 · 3 个月量,39.99,268,1,img/coq100-90-official.jpg
+15,心脏健康,Member's Mark 辅酶 Q10 200mg,Member's Mark CoQ10 200 mg,180 粒软胶囊 · 半年量,19.98,134,1,img/mm-coq200-official.jpg
+16,熬夜睡眠,GNC 褪黑素 3mg,GNC Melatonin 3 mg,60 片 · 60 天量,16.99,114,1,img/mel3-official.jpg
+17,熬夜睡眠,GNC 褪黑素 5mg,GNC Melatonin 5 mg,60 片 · 60 天量,19.99,134,1,img/mel5-official.jpg
+18,备孕孕期,Equate 孕期每日一粒,Equate One Daily Prenatal,60 粒 · 2 个月量,15.58,104,2,img/eq-oneday-official.jpg
+19,备孕孕期,Equate 孕期维生素（叶酸 + DHA）,Equate Prenatal Folic Acid + DHA,100 粒软胶囊,14.88,100,4,img/eq-prenatal-official.jpg
+20,备孕孕期,up&up 孕期复合维生素组合装,up&up Prenatal Daily Multivitamin Combo,30 粒软胶囊 + 30 片胆碱,9.99,67,1,img/upup-prenatal-official.jpg
+21,看屏护眼,trunature 叶黄素 + 玉米黄质,trunature Vision Complex Lutein & Zeaxanthin,140 粒软胶囊 · 140 天量,24.99,167,1,img/lutein-official.jpg
+22,看屏护眼,Walgreens 护眼片（含叶黄素）,Walgreens Eye Health Ocutabs with Lutein,120 片,14.99,100,1,img/wg-eye-official.jpg
+23,看屏护眼,Kroger 护眼 + 叶黄素,Kroger Eye Health & Lutein,120 片,12.99,87,1,img/kroger-eye-official.jpg
+24,骨骼补钙,Walgreens 钙 + 维生素 D,Walgreens Calcium with Vitamin D,200 片,14.99,100,1,img/calcium-official.jpg
+25,骨骼补钙,TopCare 钙 + 维生素 D3,TopCare Calcium 600 mg with Vitamin D3,500 片 · 大瓶装,11.49,77,1,img/topcare-cal-official.jpg
+26,骨骼补钙,GNC 钙镁 D3 · Calcimate Plus,GNC Calcimate Plus 800 mg with Magnesium & Vitamin D-3,240 片 · 60 天量,27.99,188,1,img/calcimate-official.jpg
+27,骨骼补钙,GNC 柠檬酸钙 1000mg,GNC Calcium Citrate 1000 mg,180 片素食片 · 45 天量,19.99,134,1,img/cal-citrate-official.jpg
+28,孩子成长,Walgreens 儿童益生菌咀嚼片,Walgreens free+pure Children's Probiotic Chewables,30 片 · 葡萄味,22.99,154,1,img/kids-probiotic-official.jpg
+29,孩子成长,GNC 青少年复合维生素 Mega Teen,GNC Milestones Mega Teen Multivitamin,90 片,,,1,img/mega-teen-official.jpg
+30,免疫精力,Member's Mark 维生素 B12 5000mcg,Member's Mark Vitamin B12 5000 mcg Quick Dissolve,300 片 · 每天 1 片 · 樱桃味,18.98,127,1,img/b12-official.jpg
+31,免疫精力,Member's Mark 维生素 D3 2000IU,Member's Mark Vitamin D3 50 mcg (2000 IU),400 粒软胶囊 · 每天 1 粒,7.26,49,1,img/mm-d3-official.jpg
+32,肠胃消化,Walgreens 超级益生菌,Walgreens Super Probiotic,30 粒 · 每天 1 粒,19.99,134,1,img/probiotic-official.jpg
