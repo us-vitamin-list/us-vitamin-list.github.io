@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>合伙人工作台</title>
+<style>
+:root{--ink:#1d1d1f;--ink2:#3a3a3c;--mute:#6e6e73;--line:#ececf0;--bg:#f5f5f7;--wx:#07c160;--ok:#07a352;--okb:#e3f6ea;--out:#d70015;--outb:#ffe8ea;--org:#b45309;--orgb:#fff3e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:10px 12px 60px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 2px 10px}
+h1{font-size:22px;margin:0}
+.upd{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e6e6eb;border-radius:12px;padding:3px;position:sticky;top:0;z-index:5}
+.tabs button{border:0;background:transparent;font-size:15px;padding:8px 0;border-radius:9px;color:var(--ink2)}
+.tabs button[aria-selected="true"]{background:#fff;font-weight:700;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pane{display:none;padding-top:12px}.pane.on{display:block}
+.card{background:#fff;border-radius:16px;padding:14px}
+.card+.card{margin-top:10px}
+h3{margin:0 0 10px;font-size:16px}
+.muted{color:var(--mute);font-size:13px;line-height:1.6;margin:0}
+
+/* 卖法切换 */
+.mode .lab{font-size:13px;color:var(--mute);margin:0 2px 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 0;font-size:15px;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.total{margin-top:10px}
+.total .k{font-size:13px;color:var(--mute)}
+.total .v{font-size:28px;font-weight:800;color:var(--ok);line-height:1.2;margin:2px 0}
+.total .s{font-size:13px;color:var(--ink2)}
+
+/* 搜索与筛选 */
+.bar{position:sticky;top:46px;background:var(--bg);z-index:4;padding:10px 0 4px}
+.bar input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;background:#fff}
+.bar input:focus{outline:none;border-color:var(--wx)}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px}
+.chips button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.colhd{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:12px 14px 0}
+
+/* 产品行 */
+.grp h2{font-size:14.5px;margin:14px 4px 6px;color:var(--ink2)}.grp h2 span{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
+.list{background:#fff;border-radius:16px;overflow:hidden}
+.it{border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;width:100%;border:0;background:#fff;text-align:left}
+.it.sold .row{opacity:.5}
+.pic{width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.pic img{width:38px;height:38px;object-fit:contain;mix-blend-mode:multiply}
+.nm b{font-size:14.5px;line-height:1.35;font-weight:600}
+.no{display:inline-block;min-width:22px;text-align:center;font-size:12px;font-weight:800;color:var(--ok);background:var(--okb);border-radius:6px;padding:0 5px;margin-right:5px;vertical-align:1px}
+.meta{font-size:12.5px;color:var(--mute);margin-top:3px}
+.st{font-weight:700}.st.ok{color:var(--ok)}.st.out{color:var(--out)}
+.pf{text-align:right;min-width:72px}
+.pf b{display:block;font-size:18px;color:var(--ok);line-height:1.2}
+.pf small{display:block;font-size:11.5px;color:var(--mute)}
+.pf .na{font-size:13px;color:var(--mute)}
+.chev{display:inline-block;transition:.15s;color:#c7c7cc;margin-left:2px}
+.it.open .chev{transform:rotate(90deg)}
+
+/* 展开明细 */
+.det{display:none;margin:0 12px 12px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.it.open .det{display:block}
+.wf div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.wf small{display:block;color:var(--mute);font-size:12px}
+.wf .eq{border-top:1.5px solid #d9d9de;margin-top:4px;padding-top:7px;font-weight:800}
+.wf .eq span:last-child{color:var(--ok)}
+.alt{font-size:12.5px;color:var(--mute);margin-top:6px}
+.note{color:var(--org);font-size:13px;margin-top:6px}
+.btn{margin-top:10px;border:0;background:var(--wx);color:#fff;border-radius:10px;font-size:14px;font-weight:700;padding:8px 14px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+
+/* 报价、成本、规则 */
+.calc label{display:block;font-size:14px;color:var(--ink2);margin:10px 0 5px}
+.calc input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+.quote{margin-top:14px;text-align:center;background:var(--okb);border-radius:12px;padding:12px}
+.quote .k{font-size:13px;color:var(--ink2)}.quote .v{font-size:30px;font-weight:800;color:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.two div{background:var(--bg);border-radius:12px;padding:10px;font-size:13px;color:var(--ink2)}
+.two b{display:block;font-size:20px;margin-top:2px}
+.good{color:var(--ok)}.bad{color:var(--out)}
+.warn{margin-top:10px;font-size:13px;border-radius:10px;padding:8px 10px;background:var(--orgb);color:var(--org)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;color:var(--mute);font-weight:600;text-align:right;padding:0 0 6px}
+th:first-child{text-align:left}
+td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+td+td{text-align:right;white-space:nowrap;padding-left:10px}
+td small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+tr.t td{font-weight:800}
+.gl dt{font-weight:700;margin-top:10px}.gl dt:first-child{margin-top:0}.gl dd{margin:2px 0 0;color:var(--ink2);font-size:14px;line-height:1.6}
+.news .n{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
+.news .d{font-size:12px;color:var(--mute)}.news p{margin:3px 0 0;line-height:1.6;font-size:14px}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);background:#fff;border-radius:16px}
+.foot{font-size:12px;color:var(--mute);margin:14px 4px 0;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(29,29,31,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:8;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.gate{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:9}
+.gate h2{margin:0 0 4px;font-size:22px}.gate p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.gate form{display:flex;gap:8px;width:100%;max-width:320px}
+.gate input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;text-align:center}
+.gate button{border:0;border-radius:12px;background:var(--wx);color:#fff;font-weight:700;font-size:16px;padding:0 18px}
+.gate .err{color:var(--out);font-size:13.5px;min-height:1.2em;margin-top:10px}
+body.ok .gate{display:none}
+</style>
+</head>
+<body>
+<div class="gate"><h2>合伙人工作台</h2><p>内部资料，请输入密码</p>
+  <form id="gf"><input id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="密码" placeholder="密码"><button type="submit" id="gb">进入</button></form>
+  <div class="err" id="ge" role="alert"></div></div>
+<div class="wrap">
+  <div class="top"><h1>合伙人工作台</h1><span class="upd" id="upd"></span></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="p" aria-selected="true">产品</button>
+    <button role="tab" data-t="x" aria-selected="false">报价</button>
+    <button role="tab" data-t="c" aria-selected="false">成本</button>
+    <button role="tab" data-t="n" aria-selected="false">规则</button>
+  </div>
+
+  <section class="pane on" id="p">
+    <div class="mode"><p class="lab">这一单是谁卖出的？</p>
+      <div class="seg" id="seg"><button type="button" data-m="agent" aria-pressed="true">代理卖出</button><button type="button" data-m="self" aria-pressed="false">我们自己卖</button></div></div>
+    <div class="card total" id="total"></div>
+    <div class="bar"><input id="q" type="search" placeholder="输入编号或名称，如 15 / 鱼油 / Q10" autocomplete="off" aria-label="查询">
+      <div class="chips" id="chips"></div></div>
+    <div class="colhd"><span>产品 · 售价 · 库存</span><span>每瓶我们赚</span></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="pane" id="x">
+    <div class="card calc">
+      <h3>清单外的商品，怎么报价</h3>
+      <p class="muted">买家要清单里没有的东西时，填美国价格，算出报给买家的价格和每一单赚多少。</p>
+      <label for="xu">美国标价（美元）</label><input id="xu" inputmode="decimal" value="20">
+      <label for="xs">服务费（美国价的百分之几）</label><input id="xs" inputmode="decimal">
+      <div id="xr"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="c"><div class="card" id="cost"></div></section>
+  <section class="pane" id="n"><div class="card gl" id="gloss"></div><div class="card news" id="news"></div></section>
+  <p class="foot" id="foot"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const y = n => (n < 0 ? "−¥" : "¥") + Math.round(Math.abs(n)).toLocaleString("zh-CN");
+const pc = n => Math.round(n * 100) + "%";
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let D, S, ENC, MODE = "agent", F = "all";
+
+async function unlock(pw) {
+  if (!ENC) ENC = await fetch("team.enc?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("load"); return r.json(); });
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(ENC.salt), iterations: ENC.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(ENC.iv) }, key, b64(ENC.ct))));
+}
+async function tryOpen(pw, quiet) {
+  $("#gb").textContent = "…";
+  try { const d = await unlock(pw); try { localStorage.setItem("tm-pw", pw); } catch (e) {} start(d); }
+  catch (e) { if (quiet) { try { localStorage.removeItem("tm-pw"); } catch (x) {} }
+    else $("#ge").textContent = e.message === "load" ? "资料没加载出来，刷新再试" : (window.crypto && crypto.subtle ? "密码不对" : "这个浏览器打不开，请用手机自带浏览器"); }
+  $("#gb").textContent = "进入";
+}
+$("#gf").addEventListener("submit", e => { e.preventDefault(); tryOpen($("#gi").value.trim()); });
+try { const pw = localStorage.getItem("tm-pw"); if (pw) tryOpen(pw, true); } catch (e) {}
+
+/* 每瓶：成本各项（只列不为 0 的）、两种卖法的利润 */
+function calc(d) {
+  const fx = S["汇率"], dc = d.src === "代采";
+  const price = d.rmb != null ? d.rmb : d.usd == null ? null : Math.round(d.usd * fx);
+  const parts = [
+    ["进货", d.cost * fx],
+    ["美国税", dc ? d.cost * fx * S["代采美国销售税"] : 0],
+    ["国际运费", dc ? S["代采国际运费关税元每瓶"] : S["现货国际运输元每瓶"]],
+    ["包装", S["包装元每瓶"]],
+    ["快递", S["国内快递元每瓶"]],
+  ].filter(p => p[1] > 0);
+  const cost = parts.reduce((a, p) => a + p[1], 0);
+  if (price == null) return { price, parts, cost };
+  const agent = price * S["一级代理提成"];
+  return { price, parts, cost, agent, self: price - cost, ours: price - cost - agent };
+}
+const earn = c => MODE === "agent" ? c.ours : c.self;
+
+function start(d) {
+  D = d.items; S = d.set; S["国内快递元每瓶"] = S["国内快递元每单"] / S["平均每单瓶数"]; document.body.classList.add("ok");
+  $("#upd").textContent = "更新于 " + d.updated;
+  total(); chips(); draw(); xcalc(); costPage(); rules();
+  $("#foot").textContent = `人民币按 1 美元 ≈ ${S["汇率"]} 元。包装是估算，快递按顺丰每单价摊。库存是最近一次更新的数，以实物为准。版本 V2.0。`;
+}
+function total() {
+  let n = 0, rev = 0, e = 0, ag = 0;
+  D.forEach(d => { const c = calc(d); if (c.price == null || d.stock <= 0) return; n += d.stock; rev += c.price * d.stock; e += earn(c) * d.stock; ag += c.agent * d.stock; });
+  $("#total").innerHTML = `<div class="k">现货 ${n} 件全部卖完，${MODE === "agent" ? "都由代理卖出" : "都由我们自己卖"}</div>
+    <div class="v">我们赚 ${y(e)}</div>
+    <div class="s">售价合计 ${y(rev)}${MODE === "agent" ? ` · 代理提成合计 ${y(ag)}` : " · 不付提成"}</div>`;
+}
+function chips() {
+  const c = { all: D.length, ok: D.filter(d => d.stock > 0).length, out: D.filter(d => d.stock <= 0).length };
+  $("#chips").innerHTML = [["all", "全部"], ["ok", "有货"], ["out", "售完"]].map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${F === k}">${t} ${c[k]}</button>`).join("");
+}
+const item = d => { const c = calc(d), sold = d.stock <= 0;
+  const right = c.price == null ? `<span class="na">未定价</span>`
+    : `<small>我们赚</small><b>${y(earn(c))}</b><small>${MODE === "agent" ? `代理得 ${y(c.agent)}` : `利润率 ${pc(c.self / c.price)}`}</small>`;
+  const wf = c.price == null ? `<div class="muted">这款还没定价，定价后自动算。</div>` : `<div class="wf">
+      <div><span>售价</span><span>${y(c.price)}</span></div>
+      <div><span>− 成本<small>${c.parts.map(p => `${p[0]} ${y(p[1])}`).join(" · ")}</small></span><span>${y(c.cost)}</span></div>
+      ${MODE === "agent" ? `<div><span>− 代理提成<small>售价 × ${pc(S["一级代理提成"])}</small></span><span>${y(c.agent)}</span></div>` : ""}
+      <div class="eq"><span>我们赚</span><span>${y(earn(c))}</span></div></div>
+      <div class="alt">${MODE === "agent" ? `如果我们自己卖：赚 ${y(c.self)}` : `如果代理卖出：我们赚 ${y(c.ours)}，代理得 ${y(c.agent)}`}</div>`;
+  return `<div class="it${sold ? " sold" : ""}" data-no="${d.no}"><button type="button" class="row" aria-expanded="false">
+    <span class="pic">${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : ""}</span>
+    <span class="nm"><b><span class="no">${d.no}</span>${esc(d.name)}</b>
+      <div class="meta">${c.price == null ? "价格微信问" : `售价 ${y(c.price)}`} · ${sold ? `<span class="st out">售完</span>` : `<span class="st ok">现货 ${d.stock}</span>`}${d.src === "代采" ? " · 代采" : ""}</div></span>
+    <span class="pf">${right}<span class="chev" aria-hidden="true">›</span></span></button>
+    <div class="det">${wf}${d.note ? `<div class="note">备注：${esc(d.note)}</div>` : ""}
+      <button type="button" class="btn ghost copy" data-no="${d.no}">复制库存回复（发给买家）</button></div></div>`; };
+function draw() {
+  const k = $("#q").value.trim().toLowerCase();
+  let hit = !k ? D : /^\d+$/.test(k) ? D.filter(d => String(d.no) === k) : D.filter(d => (d.name + " " + d.en + " " + d.cat).toLowerCase().includes(k));
+  if (F === "ok") hit = hit.filter(d => d.stock > 0); else if (F === "out") hit = hit.filter(d => d.stock <= 0);
+  if (!hit.length) { $("#list").innerHTML = `<div class="empty">${k ? `没找到「${esc(k)}」，换个编号或关键词` : "这一类没有产品"}</div>`; return; }
+  if (k || F !== "all") { $("#list").innerHTML = `<div class="list">${hit.map(item).join("")}</div>`; return; }
+  const cats = [...new Set(hit.map(d => d.cat))];
+  $("#list").innerHTML = cats.map(c => { const ps = hit.filter(d => d.cat === c);
+    return `<section class="grp"><h2>${esc(c)}<span>${ps.length} 款 · 现货 ${ps.reduce((a, d) => a + Math.max(0, d.stock), 0)} 件</span></h2><div class="list">${ps.map(item).join("")}</div></section>`; }).join("");
+}
+function xcalc() {
+  if (!$("#xs").value) $("#xs").value = Math.round(S["代采服务费"] * 100);
+  const usd = parseFloat($("#xu").value) || 0, sv = (parseFloat($("#xs").value) || 0) / 100, fx = S["汇率"];
+  const us = usd * fx, tax = us * S["代采美国销售税"], ship = S["代采国际运费关税元每瓶"], pk = S["包装元每瓶"] + S["国内快递元每瓶"];
+  const cost = us + tax + ship + pk, fee = us * sv, quote = Math.ceil((cost + fee) / 5) * 5, agent = us * S["一级代理提成"];
+  const self = quote - cost, ours = quote - cost - agent;
+  $("#xr").innerHTML = `<div class="quote"><div class="k">报给买家（包邮到家）</div><div class="v">${y(quote)}</div></div>
+    <table style="margin-top:10px"><tr><td>美国价<small>$${usd} × ${fx}</small></td><td>${y(us)}</td></tr><tr><td>美国税<small>美国价 × ${pc(S["代采美国销售税"])}</small></td><td>${y(tax)}</td></tr>
+    <tr><td>国际运费 + 关税</td><td>${y(ship)}</td></tr><tr><td>包装 + 国内快递</td><td>${y(pk)}</td></tr><tr><td>服务费<small>美国价 × ${pc(sv)}，取整到 5 元</small></td><td>${y(quote - cost)}</td></tr></table>
+    <div class="two"><div>代理卖出 · 我们赚<b class="${ours > 0 ? "good" : "bad"}">${y(ours)}</b>代理得 ${y(agent)}</div><div>我们自己卖 · 我们赚<b class="${self > 0 ? "good" : "bad"}">${y(self)}</b>不付提成</div></div>
+    ${ours <= 0 ? `<div class="warn">服务费要高于 ${pc(S["一级代理提成"])}，代理卖出的单才不亏：美国价、税、运费都是替买家垫付的，提成只能从服务费里出。</div>` : ""}
+    <button type="button" class="btn" id="xcopy">复制报价（发给买家）</button>`;
+  $("#xcopy").onclick = () => copy(`这款美国价 $${usd}，到手价 ${y(quote)}，包邮到家，含美国税和国际运费。`);
+}
+function costPage() {
+  const z = v => v > 0 ? y(v) : "—";
+  $("#cost").innerHTML = `<h3>每卖一瓶的成本</h3>
+    <table><tr><th></th><th>清单现货</th><th>清单外代采</th></tr>
+    <tr><td>① 进货价</td><td>按每款记录</td><td>美国零售价</td></tr>
+    <tr><td>② 美国销售税</td><td>—</td><td>美国价 × ${pc(S["代采美国销售税"])}</td></tr>
+    <tr><td>③ 国际运费 + 关税</td><td>${z(S["现货国际运输元每瓶"])}</td><td>约 ${y(S["代采国际运费关税元每瓶"])}</td></tr>
+    <tr><td>④ 包装<small>气泡袋、纸箱、胶带</small></td><td>${y(S["包装元每瓶"])}</td><td>${y(S["包装元每瓶"])}</td></tr>
+    <tr><td>⑤ 国内快递<small>顺丰每单 ${y(S["国内快递元每单"])}，按平均每单 ${S["平均每单瓶数"]} 瓶摊</small></td><td>${y(S["国内快递元每瓶"])}</td><td>${y(S["国内快递元每瓶"])}</td></tr></table>
+    <h3 style="margin-top:18px">我们赚多少</h3>
+    <table><tr><td>我们自己卖</td><td>售价 − 成本</td></tr><tr><td>代理卖出</td><td>售价 − 成本 − 售价 × ${pc(S["一级代理提成"])}</td></tr></table>
+    <p class="muted" style="margin-top:10px">「—」表示这一项没有。④ 是估算，实际有变化请告诉负责人修改。</p>`;
+}
+function rules() {
+  $("#gloss").innerHTML = `<h3>名词说明</h3><dl>
+    <dt>售价</dt><dd>买家清单页面上的人民币价格，包邮到家。</dd>
+    <dt>现货</dt><dd>清单里已经在手上的货，按售价卖。</dd>
+    <dt>代采</dt><dd>清单里没有、要另外去买的商品，用「报价」页算价格。</dd>
+    <dt>代理</dt><dd>帮忙卖货的一级代理，每卖出一瓶拿 售价 × ${pc(S["一级代理提成"])}。代采的提成按美国价算。</dd>
+    <dt>我们赚</dt><dd>售价减掉成本（和代理提成）后剩下的钱。</dd></dl>`;
+  const a = (S["公告"] || []).slice().reverse();
+  $("#news").innerHTML = `<h3>公告</h3>` + (a.length ? a.map(n => `<div class="n"><div class="d">${esc(n["日期"])}</div><p>${esc(n["内容"])}</p></div>`).join("") : `<p class="muted">暂无</p>`);
+}
+let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); };
+const copy = txt => { const done = () => toast("已复制，可直接粘贴到微信");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => prompt("复制这句：", txt)); else prompt("复制这句：", txt); };
+
+$("#seg").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; MODE = b.dataset.m;
+  document.querySelectorAll("#seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); total(); draw(); });
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; F = b.dataset.f; chips(); draw(); });
+$("#q").addEventListener("input", draw);
+["#xu", "#xs"].forEach(s => $(s).addEventListener("input", xcalc));
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === b.dataset.t)); window.scrollTo(0, 0); });
+$("#list").addEventListener("click", e => {
+  const cp = e.target.closest(".copy");
+  if (cp) { const d = D.find(x => String(x.no) === cp.dataset.no), c = calc(d);
+    return copy(`${d.no} 号 ${d.name}（${d.spec}）：${d.stock > 0 ? `现货 ${d.stock} 件` : "目前售完"}${c.price != null ? `，${y(c.price)} 包邮` : ""}`); }
+  const r = e.target.closest(".row"); if (!r) return; const it = r.parentElement; it.classList.toggle("open"); r.setAttribute("aria-expanded", it.classList.contains("open"));
+});
+</script>
+</body>
+</html>
