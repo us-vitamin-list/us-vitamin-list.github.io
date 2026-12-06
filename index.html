@@ -237,16 +237,16 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
       </div>
     </div>
     <div class="vals">
-      <div><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>美国原价</b><p>按美国标价<br>一分不加</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><b>美国标价</b><p>清单现货<br>不加运费关税</p></div>
       <div><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>国内包邮</b><p>寄到你家<br>不收运费</p></div>
       <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>原装正品</b><p>整瓶未拆封<br>英文原标签</p></div>
     </div>
-    <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。价格已按美国标价换算成人民币，国内包邮，以下单当天汇率为准。</p></div>
+    <div class="wxhow"><b>看中哪款，微信回我编号就行</b><p>比如「3 号 ×2、12 号」。清单里没有的，直接发产品名或瓶子照片，医生写的也可以。清单里的现货按美国标价换算人民币，国际运费、关税、清关和国内快递都不另收。清单外要单独去买的，另加少量运杂费，下单前先报价。</p></div>
     <button type="button" class="howbar" id="howbtn"><span class="hi"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><span class="ht"><b>怎么下单</b><small>选好 → 发清单 → 付款 → 收货</small></span><span class="hg">看流程 ›</span></button>
   </header>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜鱼油、钙、叶黄素、9号…" aria-label="搜索产品"><button type="button" id="qx" aria-label="清空搜索" hidden>✕</button></div>
   <p class="qcount" id="qcount" hidden></p>
-  <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，同样按美国标价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
+  <div class="none" id="none" hidden>清单里没找到“<b id="nq"></b>”。也没关系，写下来一起发，朋友会单独报价。<button type="button" id="toReq">把“<span id="nq2"></span>”加到想要的</button></div>
   <section class="kits" id="kits">
     <div class="kh"><h2>帮你配好了</h2><span>不知道买什么？点场景看套餐</span></div>
     <div class="kgrid" id="kgrid"><button type="button" class="kico" data-k="0" style="--c:#fff0e3;--a:#c2410c"><span class="kb"><em>送礼</em><img src="img/calcium-official.jpg" alt=""></span><b>孝敬爸妈</b></button><button type="button" class="kico" data-k="1" style="--c:#e6efff;--a:#1d5fd1"><span class="kb"><em>热卖</em><img src="img/coq100-90-official.jpg" alt=""></span><b>打工人</b></button><button type="button" class="kico" data-k="2" style="--c:#ffebf1;--a:#c2185b"><span class="kb"><img src="img/eq-oneday-official.jpg" alt=""></span><b>备孕孕期</b></button><button type="button" class="kico" data-k="3" style="--c:#fff5cc;--a:#a16207"><span class="kb"><img src="img/kids-probiotic-official.jpg" alt=""></span><b>宝宝肠胃</b></button><button type="button" class="kico" data-k="4" style="--c:#f1e9ff;--a:#7c3aed"><span class="kb"><img src="img/mm-women-official.jpg" alt=""></span><b>她的营养</b></button><button type="button" class="kico" data-k="5" style="--c:#e9edf2;--a:#334155"><span class="kb"><img src="img/megamen-official.jpg" alt=""></span><b>他的营养</b></button><button type="button" class="kico" data-k="6" style="--c:#eceeff;--a:#4338ca"><span class="kb"><img src="img/mel3-official.jpg" alt=""></span><b>熬夜党</b></button><a class="kico" href="#req"><span class="kb" style="--c:#f0f0f2"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></span><b>写下想要的</b></a></div>
@@ -421,13 +421,13 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
   <section class="req" id="req">
     <h2>清单里没有？</h2>
     <div class="list reqbox">
-      <p>Costco、山姆、GNC、Walgreens、Target 等美国能买到的保健品，也可以写下来，同样按美国标价。</p>
+      <p>Costco、山姆、GNC、Walgreens、Target 等美国能买到的保健品，也可以写下来。清单外的要单独去买，按美国标价另加少量运杂费，朋友会先报价给你。</p>
       <textarea id="reqTxt" rows="3" placeholder="写品牌和产品名，一行一个&#10;例如：Kirkland 鱼油 400 粒 × 2"></textarea>
       <p class="tip">写好后点底部“发清单”，会一起放进清单图里。也可以直接把商品截图发到微信。</p>
     </div>
   </section>
 
-  <p class="fine">本清单与所列品牌无合作关系，商品购自美国零售渠道。页面人民币价格按美国原价、1 美元≈6.7 元估算，国内包邮，运费、邮费不另加，最终以下单当天汇率为准。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。美国标价查于 2026-12-03。</p>
+  <p class="fine">本清单与所列品牌无合作关系，商品购自美国零售渠道。清单内现货的人民币价格按美国标价、1 美元≈6.7 元估算，国际运费、关税、清关和国内快递不另收；清单外单独帮买的，另加少量运杂费，下单前报价。最终以下单当天汇率为准。下单、付款请直接找转你链接的朋友。产品说明译自美国原包装，仅供参考。保健品不是药，不能代替治疗；孕妇、哺乳期、儿童、正在吃药或有慢病的人，请先问医生。美国标价查于 2026-12-03。</p>
   
 </div>
 
@@ -440,7 +440,7 @@ h2 span{font-size:14px;font-weight:400;color:var(--mute)}
     <li><i>1</i><div><b>选产品</b><span>点产品右边的 <em class="pl">＋</em>；不知道买什么，就在「帮你配好了」里挑一套，一键整套加入。</span></div></li>
     <li><i>2</i><div><b>清单里没有的，写下来</b><span>医生、朋友推荐的都可以，在页面最下面「清单里没有？」里写品牌和产品名。</span></div></li>
     <li><i>3</i><div><b>点右下角「发清单」</b><span>会生成一张清单图，长按图片发给转你链接的朋友。</span></div></li>
-    <li><i>4</i><div><b>朋友回你价格，微信付款</b><span>按美国原价、当天汇率算人民币，不加运费、邮费。</span></div></li>
+    <li><i>4</i><div><b>朋友回你价格，微信付款</b><span>清单现货按美国标价、当天汇率算人民币，不加运费关税；清单外单独买的，另加少量运杂费，先报价再付款。</span></div></li>
     <li><i>5</i><div><b>包邮到家</b><span>整瓶未拆封、英文原标签，直接包邮到家。</span></div></li>
   </ol></div>
   <div class="foot"><button type="button" class="ink" data-close="howsheet">知道了，去选</button></div>
@@ -552,7 +552,7 @@ function openSheet(id) {
     <img class="himg" src="${esc(p.img)}" alt="${esc(p.name)}">
     <div class="sb">
       <p class="bd">${NO[p.id]} 号 · ${esc(p.bl)}</p><h3>${esc(p.name)}</h3><p class="en">${esc(p.en)} · ${esc(p.spec)}</p>
-      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">美国标价核对中</p>` : `<p class="price num"><small>约 ¥</small>${cny(p)}</p><p class="usd">美国原价 $${p.usd.toFixed(2)} · 按 1 美元≈${FX} 元估算，以下单当天汇率为准</p>`}</div>
+      <div class="pp">${p.usd == null ? `<p class="price ask">微信问</p><p class="usd">美国标价核对中</p>` : `<p class="price num"><small>约 ¥</small>${cny(p)}</p><p class="usd">美国标价 $${p.usd.toFixed(2)} · 按 1 美元≈${FX} 元估算，以下单当天汇率为准</p>`}</div>
       <dl class="kv"><div><dt>包装说明</dt><dd>${esc(p.what)}</dd></div><div><dt>适合</dt><dd>${esc(p.for)}</dd></div><div><dt>吃法</dt><dd>${esc(p.use)}</dd></div>${brandOf(p) ? `<div><dt>品牌</dt><dd>${esc(brandOf(p))}</dd></div>` : ""}</dl>
       <div class="qa">${p.q.concat(["美国原装未拆封"]).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     </div>
@@ -601,12 +601,12 @@ async function makeCard(items, extra = []) {
   }
   if (extra.length) {
     ctx.fillStyle = "#f5f5f7"; rr(ctx, PAD - 16, y, W - (PAD - 16) * 2, exH - 20, 24);
-    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（同样按美国标价）", PAD + 4, y + 56);
+    ctx.fillStyle = "#1d1d1f"; ctx.font = `bold 34px ${F}`; ctx.fillText("另外想要（清单外，请朋友报价）", PAD + 4, y + 56);
     ctx.font = `30px ${F}`; exLines.forEach((l, i) => ctx.fillText(l, PAD + 4, y + 110 + i * LH));
   }
   lastText = "我想要这些：\n" + items.map(([p, q]) => `· ${NO[p.id]} 号 ${p.name}（${p.spec}）× ${q}${p.usd == null ? "，待问价" : `，美国价 $${p.usd.toFixed(2)}，约 ¥${cny(p) * q}`}`).join("\n")
     + (items.length ? `\n共 ${n} 件，合计约 ¥${total}${ask ? " 起" : ""}（按美国标价，当天汇率为准）` : "")
-    + (extra.length ? `\n另外想要（同样按美国标价）：\n` + extra.map(s => "· " + s).join("\n") : "");
+    + (extra.length ? `\n另外想要（清单外，请朋友报价）：\n` + extra.map(s => "· " + s).join("\n") : "");
   $("#shareImg").src = c.toDataURL("image/png");
   lastBlob = await new Promise(r => c.toBlob(r, "image/png"));
   $("#copyImg").style.display = (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) ? "" : "none";
