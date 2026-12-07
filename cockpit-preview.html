@@ -242,8 +242,7 @@ button{cursor:pointer}
 .pwbox{position:relative}
 .pwbox input{width:100%;padding-right:76px}
 .gate .show{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:44px;min-width:60px;border:0;background:none;color:var(--blue);font-size:15px;font-weight:600;letter-spacing:0}
-#p-home .alert .s{white-space:nowrap;overflow:hidden}
-#p-home .alert .s.sk{white-space:normal;overflow:visible;font-size:12px;word-break:keep-all}
+#p-home .alert .s{white-space:normal;overflow:visible;font-size:12px;word-break:keep-all}
 .hit h3 .br,.row h4 .br,.o-mid h4 .br{white-space:nowrap}
 .profit.neg,.o-tags .pf b.loss{color:var(--red)}
 .o-tags .pf b.even{color:var(--ink)}
@@ -397,9 +396,9 @@ function home() {
   $("#how").innerHTML = `<b>销售额</b> = 已收齐款的单的成交额（成交价 × 瓶数）<br><b>成本</b> = 进货 ${y2(buy)}（${buyHow}）+ 包装 ${y2(pack)}（${pks.length === 1 ? pks[0] : "每单记的"} 元/瓶）+ 快递 ${y2(ship)}（每单实付）<br><b>利润</b> = 销售额 &minus; 成本 &minus; 代理提成 ${y2(comm)}（成交额 × 提成比例；合伙人自己卖为 0）<br>还没收齐款的单先不算，收齐后自动算进来。汇率按记账那天锁定。`;
   const due = live().filter(o => !o.paid), dueAmt = addU(due, "amtU"), old = due.length ? Math.max(...due.map(o => daysSince(o.date))) : 0;
   $("#aDue").classList.toggle("due", old > 7);
-  $("#aDue").innerHTML = `<p class="l">待收款${chev}</p><p class="v amt num">${fmt2(dueAmt)}</p><p class="s">${due.length ? `${due.length} 单<br>${innerWidth < 360 ? "" : "最久"}欠 ${old} 天` : "没有欠款<br>&nbsp;"}</p>${old > 7 ? `<span class="pill p-red">该催了</span>` : due.length ? `<span class="pill p-orange">记得收</span>` : `<span class="pill p-green">都收齐了</span>`}`;
+  $("#aDue").innerHTML = `<p class="l">待收款${chev}</p><p class="v amt num">${fmt2(dueAmt)}</p><p class="s">${due.length ? `${due.length}&nbsp;单<br>${innerWidth < 360 ? "" : "最久"}欠&nbsp;${old}&nbsp;天` : "没有欠款<br>&nbsp;"}</p>${old > 7 ? `<span class="pill p-red">该催了</span>` : due.length ? `<span class="pill p-orange">记得收</span>` : `<span class="pill p-green">都收齐了</span>`}`;
   const sh = live().filter(o => o.paid && !o.shipped), shN = sh.reduce((a, o) => a + o.qty, 0);
-  $("#aShip").innerHTML = `<p class="l">待交付${chev}</p><p class="v num">${shN}<span class="unit">瓶</span></p><p class="s">${sh.length ? `${sh.length} 单<br>已付没发` : "已付款的<br>都已发出"}</p>${sh.length ? `<span class="pill p-orange">要发货</span>` : `<span class="pill p-green">都发了</span>`}`;
+  $("#aShip").innerHTML = `<p class="l">待交付${chev}</p><p class="v num">${shN}<span class="unit">瓶</span></p><p class="s">${sh.length ? `${sh.length}&nbsp;单<br>已付没发` : "已付款的<br>都已发出"}</p>${sh.length ? `<span class="pill p-orange">要发货</span>` : `<span class="pill p-green">都发了</span>`}`;
   const sellSum = I.reduce((a, s) => a + Math.max(0, s.sell), 0), n1 = I.filter(s => s.sell === 1).length, n0 = I.filter(s => s.sell === 0).length, nx = I.filter(s => s.sell < 0).length;
   $("#aStock").innerHTML = `<p class="l">可卖库存${chev}</p><p class="v num">${sellSum}<span class="unit">瓶</span></p><p class="s sk">${n1}款<wbr>剩1瓶<br>${n0}款<wbr>售完</p>${nx ? `<span class="pill p-red">超卖 ${nx} 款</span>` : ""}`;
   $("#dueDot").hidden = !due.length; $("#dueDot").textContent = due.length;
