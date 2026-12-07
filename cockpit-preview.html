@@ -243,6 +243,8 @@ button{cursor:pointer}
 .pwbox input{width:100%;padding-right:76px}
 .gate .show{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:44px;min-width:60px;border:0;background:none;color:var(--blue);font-size:15px;font-weight:600;letter-spacing:0}
 #p-home .alert .s{white-space:nowrap;overflow:hidden}
+#p-home .alert .s.sk{white-space:normal;overflow:visible;font-size:12px;word-break:keep-all}
+.hit h3 .br,.row h4 .br,.o-mid h4 .br{white-space:nowrap}
 .profit.neg,.o-tags .pf b.loss{color:var(--red)}
 .o-tags .pf b.even{color:var(--ink)}
 #p-home .m-lab span#range{white-space:nowrap;overflow:hidden;min-width:0;flex:1 1 0}
@@ -360,8 +362,8 @@ const y2 = u => { const p = parts(cents(u)); return `${p.neg ? "−" : ""}¥${p.
 const fmt0 = n => { const r = Math.round(Math.abs(n)); return `${n < 0 && r ? "−" : ""}¥${th(r)}`; };   // 元（整数显示）
 const addU = (a, k) => a.reduce((x, o) => x + o[k], 0);
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
-const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; const min = el.matches(".alert .s, #range") ? 9 : 12; while (el.scrollWidth > el.clientWidth + 1 && f > min && g++ < 40) { f -= 0.5; el.style.fontSize = f + "px"; } };
-const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .alert .s, .pane.on .sum b, .pane.on #range").forEach(fit);
+const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; const min = el.matches("#range") ? 11 : 12; while (el.scrollWidth > el.clientWidth + 1 && f > min && g++ < 40) { f -= 0.5; el.style.fontSize = f + "px"; } };
+const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .sum b, .pane.on #range").forEach(fit);
 const chev = `<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
 const byId = id => I.find(p => p.id === id);
 const PILL = {"有货": "p-green", "仅剩1": "p-orange", "售完": "p-grey", "超卖": "p-red"}, COL = {"有货": "", "仅剩1": "c-orange", "售完": "c-grey", "超卖": "c-red"};
@@ -399,7 +401,7 @@ function home() {
   const sh = live().filter(o => o.paid && !o.shipped), shN = sh.reduce((a, o) => a + o.qty, 0);
   $("#aShip").innerHTML = `<p class="l">待交付${chev}</p><p class="v num">${shN}<span class="unit">瓶</span></p><p class="s">${sh.length ? `${sh.length} 单<br>已付没发` : "已付款的<br>都已发出"}</p>${sh.length ? `<span class="pill p-orange">要发货</span>` : `<span class="pill p-green">都发了</span>`}`;
   const sellSum = I.reduce((a, s) => a + Math.max(0, s.sell), 0), n1 = I.filter(s => s.sell === 1).length, n0 = I.filter(s => s.sell === 0).length, nx = I.filter(s => s.sell < 0).length;
-  $("#aStock").innerHTML = `<p class="l">可卖库存${chev}</p><p class="v num">${sellSum}<span class="unit">瓶</span></p><p class="s">${n1} 款只剩 1 瓶<br>${n0} 款已售完</p>${nx ? `<span class="pill p-red">超卖 ${nx} 款</span>` : ""}`;
+  $("#aStock").innerHTML = `<p class="l">可卖库存${chev}</p><p class="v num">${sellSum}<span class="unit">瓶</span></p><p class="s sk">${n1}款<wbr>剩1瓶<br>${n0}款<wbr>售完</p>${nx ? `<span class="pill p-red">超卖 ${nx} 款</span>` : ""}`;
   $("#dueDot").hidden = !due.length; $("#dueDot").textContent = due.length;
 }
 
@@ -517,7 +519,7 @@ function route() {
 }
 
 /* ---------- 解锁：口令 → PBKDF2 → AES-GCM（同 team.html） ---------- */
-const showGate = (msg, sub) => { $("#gate").classList.remove("saved"); $("#gate").hidden = false; $("#app").hidden = true; $("#tabbar").hidden = true; $("#ge").textContent = msg || ""; if (sub) $("#gsub").textContent = sub; };
+const showGate = (msg, sub) => { $("#gate").classList.remove("saved"); $("#gate").hidden = false; $("#app").hidden = true; $("#tabbar").hidden = true; $("#ge").textContent = msg || ""; $("#gsub").textContent = sub || "合伙人内部使用，请输入口令"; };
 const enter = () => { $("#gate").hidden = true; $("#app").hidden = false; $("#tabbar").hidden = false; };
 async function load() {
   if (ENC) return ENC;
@@ -550,7 +552,7 @@ async function tryOpen(pw, quiet) {
     const k = MSG[e.message] ? e.message : "load";
     if (k === "pw" && quiet) { try { localStorage.removeItem(PW_KEY); } catch (x) {} showGate("口令已更换，请输入新口令"); }
     else if (k !== "pw" && quiet) {   // 已记住口令、但网络/加载失败：不显示输入框，只给提示和「重试」
-      showGate(k === "nocrypto" ? MSG[k] : "数据没加载出来，请检查网络"); $("#gate").classList.add("saved"); retryPw = pw;
+      showGate(k === "nocrypto" ? MSG[k] : "数据没加载出来，请检查网络", "合伙人内部使用"); $("#gate").classList.add("saved"); retryPw = pw;
       $("#gb").textContent = "重试"; $("#gb").disabled = false; busy = false; return; }
     else { showGate(MSG[k]); if (k !== "pw") { retryPw = pw; $("#gb").textContent = "重试"; $("#gb").disabled = false; busy = false; return; } }
   }
