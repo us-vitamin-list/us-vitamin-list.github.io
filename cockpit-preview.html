@@ -245,6 +245,7 @@ button{cursor:pointer}
 #p-home .alert .s{white-space:nowrap;overflow:hidden}
 .profit.neg,.o-tags .pf b.loss{color:var(--red)}
 .o-tags .pf b.even{color:var(--ink)}
+#p-home .m-lab span#range{white-space:nowrap;overflow:hidden;min-width:0;flex:1 1 0}
 .qhint{margin-top:14px;background:var(--fill);border-radius:14px;padding:14px;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
@@ -352,7 +353,7 @@ const fmt0 = n => { const r = Math.round(Math.abs(n)); return `${n < 0 && r ? "�
 const addU = (a, k) => a.reduce((x, o) => x + o[k], 0);
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
 const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; while (el.scrollWidth > el.clientWidth + 1 && f > 12 && g++ < 40) { f -= 1; el.style.fontSize = f + "px"; } };
-const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .alert .s, .pane.on .sum b").forEach(fit);
+const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .alert .s, .pane.on .sum b, .pane.on #range").forEach(fit);
 const chev = `<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
 const byId = id => I.find(p => p.id === id);
 const PILL = {"有货": "p-green", "仅剩1": "p-orange", "售完": "p-grey", "超卖": "p-red"}, COL = {"有货": "", "仅剩1": "c-orange", "售完": "c-grey", "超卖": "c-red"};
@@ -367,11 +368,11 @@ const inPer = (s, k) => { if (k === "all") return true; const t = today();
   if (k === "last") { const yy = +t.slice(0, 4), mm = +t.slice(5, 7), ly = mm === 1 ? yy - 1 : yy, lm = mm === 1 ? 12 : mm - 1; return s.slice(0, 7) === `${ly}-${pad(lm)}`; }
   return s >= mondayStr() && s <= t; };
 const rangeText = k => { const t = today(), mm = +t.slice(5, 7), paid = live().filter(o => o.paid).map(o => o.paidOn).sort();
-  const txt = {all: paid.length ? `${fd(paid[0])} 起` : "全部", month: `${mm} 月 1 日至今`, last: `${mm === 1 ? 12 : mm - 1} 月整月`, week: `本周一（${fd(mondayStr())}）至今`}[k];
-  return txt + " · 只算收齐款"; };
+  const txt = {all: paid.length ? `${fd(paid[0])} 起` : "全部", month: `${mm} 月 1 日起`, last: `${mm === 1 ? 12 : mm - 1} 月整月`, week: `本周一（${fd(mondayStr())}）起`}[k];
+  return txt + " · 只算已收款"; };
 function home() {
   $("#seg").innerHTML = PER.map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${per === k}">${t}</button>`).join("");
-  $("#range").textContent = rangeText(per);
+  $("#range").textContent = rangeText(per); requestAnimationFrame(() => fit($("#range")));
   const done = live().filter(o => o.paid && inPer(o.paidOn, per));
   const add = k => addU(done, k + "U");
   const sales = add("amt"), cost = add("cost"), comm = add("comm"), profit = add("profit"), buy = add("buy"), pack = add("pack"), ship = add("ship");
@@ -443,7 +444,7 @@ function sales() {
 function order(o) { const p = byId(o.id) || {title: o.id, opt: "", img: "", no: "—"}, late = !o.paid && !o.cancel ? daysSince(o.date) : 0;
   const payTag = o.cancel ? `<span class="pill p-grey">已取消</span>` : o.paid ? `<span class="pill p-green">已收款</span>` : `<span class="pill p-redl">未收款 · 欠 ${late} 天</span>${late > 7 ? `<span class="pill p-red">该催了</span>` : ""}`;
   const shipTag = o.cancel ? "" : o.shipped ? `<span class="pill p-grey">已发货</span>` : o.paid ? `<span class="pill p-orange">待发货</span>` : `<span class="pill p-grey">未发货</span>`;
-  const pf = o.cancel ? "不计入" : o.paid ? `成本 ${y2(o.costU)}${o.commU ? ` · 提成 ${y2(o.commU)}` : ""} · ${cents(o.profitU) < 0 ? "亏" : "赚"} <b class="num${cents(o.profitU) < 0 ? " loss" : cents(o.profitU) === 0 ? " even" : ""}">${y2(o.profitU)}</b>` : "收齐后计入利润";
+  const pf = o.cancel ? "不计入" : o.paid ? `成本 ${y2(o.costU)}${o.commU ? ` · 提成 ${y2(o.commU)}` : ""} · ${cents(o.profitU) < 0 ? "亏" : "赚"} <b class="num${cents(o.profitU) < 0 ? " loss" : cents(o.profitU) === 0 ? " even" : ""}">${y2(Math.abs(o.profitU))}</b>` : "收齐后计入利润";   // 亏钱单写「亏 ¥xx」，不带负号
   return `<article class="order${late > 7 ? " late" : ""}"><div class="o-top"><span class="num">#${esc(o.no)} · ${fd(o.date)} 下单</span><span class="who"><span class="av">${esc(String(o.seller).slice(-1))}</span>卖家 ${esc(o.seller)}${o.stype && o.stype !== "合伙人" ? `（${esc(o.stype)}）` : ""}</span></div>
     <div class="o-mid">${pic(p.img)}<div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="q">${esc(p.opt)}<br><span class="num">成交价 ${y2(o.priceU).replace(/\.00$/, "")} × ${o.qty} 瓶</span></p></div><div class="amt num">${fmt2(o.amtU)}</div></div>
     <div class="o-tags">${payTag}${shipTag}<span class="pf">${pf}</span></div>${o.note ? `<p class="q" style="margin:8px 0 0;font-size:12.5px;color:var(--mute)">备注：${esc(o.note)}</p>` : ""}</article>`; }
