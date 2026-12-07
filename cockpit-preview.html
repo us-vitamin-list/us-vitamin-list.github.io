@@ -242,7 +242,9 @@ button{cursor:pointer}
 .pwbox{position:relative}
 .pwbox input{width:100%;padding-right:76px}
 .gate .show{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:44px;min-width:60px;border:0;background:none;color:var(--blue);font-size:15px;font-weight:600;letter-spacing:0}
-#p-home .alert .s{white-space:normal;overflow-wrap:anywhere}
+#p-home .alert .s{white-space:nowrap;overflow:hidden}
+.profit.neg,.o-tags .pf b.loss{color:var(--red)}
+.o-tags .pf b.even{color:var(--ink)}
 .qhint{margin-top:14px;background:var(--fill);border-radius:14px;padding:14px;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
@@ -350,7 +352,7 @@ const fmt0 = n => { const r = Math.round(Math.abs(n)); return `${n < 0 && r ? "�
 const addU = (a, k) => a.reduce((x, o) => x + o[k], 0);
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
 const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; while (el.scrollWidth > el.clientWidth + 1 && f > 12 && g++ < 40) { f -= 1; el.style.fontSize = f + "px"; } };
-const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .sum b").forEach(fit);
+const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .alert .s, .pane.on .sum b").forEach(fit);
 const chev = `<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
 const byId = id => I.find(p => p.id === id);
 const PILL = {"有货": "p-green", "仅剩1": "p-orange", "售完": "p-grey", "超卖": "p-red"}, COL = {"有货": "", "仅剩1": "c-orange", "售完": "c-grey", "超卖": "c-red"};
@@ -374,7 +376,7 @@ function home() {
   const add = k => addU(done, k + "U");
   const sales = add("amt"), cost = add("cost"), comm = add("comm"), profit = add("profit"), buy = add("buy"), pack = add("pack"), ship = add("ship");
   const bottles = done.reduce((a, o) => a + o.qty, 0);
-  $("#vProfit").innerHTML = fmt2(profit); $("#vProfit").classList.toggle("zero", profit === 0);
+  $("#vProfit").innerHTML = fmt2(profit); $("#vProfit").classList.toggle("zero", cents(profit) === 0); $("#vProfit").classList.toggle("neg", cents(profit) < 0);
   $("#vSales").innerHTML = fmt2(sales); $("#sSales").textContent = `${done.length} 单 · ${bottles} 瓶`;
   $("#vCost").innerHTML = fmt2(cost); $("#sCost").textContent = !sales ? "没有成交" : comm ? `另付提成 ${y2(comm)}` : `占销售额 ${Math.round(cost / sales * 100)}%`;
   $("#ehint").hidden = done.length > 0;
@@ -383,7 +385,7 @@ function home() {
   $("#how").innerHTML = `<b>销售额</b> = 已收齐款的单的成交额（成交价 × 瓶数）<br><b>成本</b> = 进货 ${y2(buy)}（${buyHow}）+ 包装 ${y2(pack)}（${pks.length === 1 ? pks[0] : "每单记的"} 元/瓶）+ 快递 ${y2(ship)}（每单实付）<br><b>利润</b> = 销售额 &minus; 成本 &minus; 代理提成 ${y2(comm)}（成交额 × 提成比例；合伙人自己卖为 0）<br>还没收齐款的单先不算，收齐后自动算进来。汇率按记账那天锁定。`;
   const due = live().filter(o => !o.paid), dueAmt = addU(due, "amtU"), old = due.length ? Math.max(...due.map(o => daysSince(o.date))) : 0;
   $("#aDue").classList.toggle("due", old > 7);
-  $("#aDue").innerHTML = `<p class="l">待收款${chev}</p><p class="v amt num">${fmt2(dueAmt)}</p><p class="s">${due.length ? `${due.length} 单<br>最久欠 ${old} 天` : "没有欠款<br>&nbsp;"}</p>${old > 7 ? `<span class="pill p-red">该催了</span>` : due.length ? `<span class="pill p-orange">记得收</span>` : `<span class="pill p-green">都收齐了</span>`}`;
+  $("#aDue").innerHTML = `<p class="l">待收款${chev}</p><p class="v amt num">${fmt2(dueAmt)}</p><p class="s">${due.length ? `${due.length} 单<br>${innerWidth < 360 ? "" : "最久"}欠 ${old} 天` : "没有欠款<br>&nbsp;"}</p>${old > 7 ? `<span class="pill p-red">该催了</span>` : due.length ? `<span class="pill p-orange">记得收</span>` : `<span class="pill p-green">都收齐了</span>`}`;
   const sh = live().filter(o => o.paid && !o.shipped), shN = sh.reduce((a, o) => a + o.qty, 0);
   $("#aShip").innerHTML = `<p class="l">待交付${chev}</p><p class="v num">${shN}<span class="unit">瓶</span></p><p class="s">${sh.length ? `${sh.length} 单<br>已付没发` : "已付款的<br>都已发出"}</p>${sh.length ? `<span class="pill p-orange">要发货</span>` : `<span class="pill p-green">都发了</span>`}`;
   const sellSum = I.reduce((a, s) => a + Math.max(0, s.sell), 0), n1 = I.filter(s => s.sell === 1).length, n0 = I.filter(s => s.sell === 0).length, nx = I.filter(s => s.sell < 0).length;
@@ -406,20 +408,21 @@ function stock() {
     $("#stockOut").innerHTML = `<p class="count">${num ? `${+num} 号` : `「${esc(q)}」`} · 找到 <b class="num">${hit.length}</b> 个规格${num && hit.length > 1 ? "（同一款不同规格共用一个号）" : ""}</p>` +
       (hit.length ? hit.map(bigCard).join("") : `<div class="none"><b>没找到${num ? ` ${+num} 号` : ""}</b>${num ? `序号就是买家页上的编号，现在是 1–${MAXNO} 号` : "换个词试试，比如品牌名或「鱼油」"}<br><button type="button" data-clear>看全部库存</button></div>`);
   } else {
-    const rows = ORDERED().filter(pass), sum = rows.reduce((a, p) => a + p.stock, 0);
+    const rows = ORDERED().filter(pass), sum = rows.reduce((a, p) => a + Math.max(0, p.stock), 0);
     $("#stockOut").innerHTML = `<p class="count">${rows.length} 个规格 · 在手 <b class="num">${sum}</b> 瓶 · 按买家页序号排</p>` +
       (rows.length ? `<div class="list">${rows.map(row).join("")}</div>` : `<div class="none"><b>这一类现在没有</b><button type="button" data-s="all">看全部</button></div>`);
   }
 }
+const sn = n => n < 0 ? "−" + -n : String(n);   // 负数用真正的减号
 const pic = (src, lazy) => `<div class="pic"><img src="${esc(src)}" alt=""${lazy ? ` loading="lazy"` : ""} onerror="this.style.visibility='hidden'"></div>`;
 function bigCard(p) {
   return `<article class="hit"><div class="top">${pic(p.img)}
     <div><h3><span class="no">${p.no}</span>${esc(p.title)}</h3><p class="sp">${esc(p.opt)}${p.price != null ? ` · 页面价 ${fmt0(p.price)}` : ""}</p><span class="pill st ${PILL[p.st]}">${p.st}</span></div></div>
-    <div class="tri"><div><p>在手</p><b class="num">${p.stock}</b></div><div><p>已占用</p><b class="num">${p.hold}</b></div><div class="sell ${COL[p.st]}"><p>可卖</p><b class="num">${p.sell}</b></div></div></article>`; }
+    <div class="tri"><div><p>在手</p><b class="num">${sn(p.stock)}</b></div><div><p>已占用</p><b class="num">${p.hold}</b></div><div class="sell ${COL[p.st]}"><p>可卖</p><b class="num">${sn(p.sell)}</b></div></div></article>`; }
 function row(p) {
   return `<div class="row${p.sell === 0 ? " out" : ""}">${pic(p.img, true)}
-    <div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="sub">${esc(p.opt)} · 在手 ${p.stock}${p.hold ? ` · 占用 ${p.hold}` : ""}</p></div>
-    <div class="r"><b class="num">${p.sell}</b><span class="pill ${PILL[p.st]}">${p.st}</span></div></div>`; }
+    <div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="sub">${esc(p.opt)} · 在手 ${sn(p.stock)}${p.hold ? ` · 占用 ${p.hold}` : ""}</p></div>
+    <div class="r"><b class="num">${sn(p.sell)}</b><span class="pill ${PILL[p.st]}">${p.st}</span></div></div>`; }
 
 /* ---------- 销售记录 ---------- */
 let ofil = "all", oseller = "all";
@@ -440,7 +443,7 @@ function sales() {
 function order(o) { const p = byId(o.id) || {title: o.id, opt: "", img: "", no: "—"}, late = !o.paid && !o.cancel ? daysSince(o.date) : 0;
   const payTag = o.cancel ? `<span class="pill p-grey">已取消</span>` : o.paid ? `<span class="pill p-green">已收款</span>` : `<span class="pill p-redl">未收款 · 欠 ${late} 天</span>${late > 7 ? `<span class="pill p-red">该催了</span>` : ""}`;
   const shipTag = o.cancel ? "" : o.shipped ? `<span class="pill p-grey">已发货</span>` : o.paid ? `<span class="pill p-orange">待发货</span>` : `<span class="pill p-grey">未发货</span>`;
-  const pf = o.cancel ? "不计入" : o.paid ? `成本 ${y2(o.costU)}${o.commU ? ` · 提成 ${y2(o.commU)}` : ""} · 赚 <b class="num">${y2(o.profitU)}</b>` : "收齐后计入利润";
+  const pf = o.cancel ? "不计入" : o.paid ? `成本 ${y2(o.costU)}${o.commU ? ` · 提成 ${y2(o.commU)}` : ""} · ${cents(o.profitU) < 0 ? "亏" : "赚"} <b class="num${cents(o.profitU) < 0 ? " loss" : cents(o.profitU) === 0 ? " even" : ""}">${y2(o.profitU)}</b>` : "收齐后计入利润";
   return `<article class="order${late > 7 ? " late" : ""}"><div class="o-top"><span class="num">#${esc(o.no)} · ${fd(o.date)} 下单</span><span class="who"><span class="av">${esc(String(o.seller).slice(-1))}</span>卖家 ${esc(o.seller)}${o.stype && o.stype !== "合伙人" ? `（${esc(o.stype)}）` : ""}</span></div>
     <div class="o-mid">${pic(p.img)}<div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="q">${esc(p.opt)}<br><span class="num">成交价 ${y2(o.priceU).replace(/\.00$/, "")} × ${o.qty} 瓶</span></p></div><div class="amt num">${fmt2(o.amtU)}</div></div>
     <div class="o-tags">${payTag}${shipTag}<span class="pf">${pf}</span></div>${o.note ? `<p class="q" style="margin:8px 0 0;font-size:12.5px;color:var(--mute)">备注：${esc(o.note)}</p>` : ""}</article>`; }
