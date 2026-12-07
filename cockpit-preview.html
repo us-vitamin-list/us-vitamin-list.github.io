@@ -219,7 +219,7 @@ button{cursor:pointer}
 #p-home .money{padding:10px 16px 12px;margin-top:8px}
 #p-home .m-lab{font-size:12px;gap:8px;align-items:flex-start;line-height:1.35}
 #p-home .m-lab span{flex:1 1 auto}
-#p-home .m-lab button{font-size:13px;white-space:nowrap;flex:none;margin:-12px 0;padding:12px 0 12px 12px}
+#p-home .m-lab button{font-size:13px;white-space:nowrap;flex:none;margin:-13px 0 -13px -4px;padding:13px 0 13px 16px;min-height:44px}
 .profit-l{margin:4px 0 0;font-size:14px;color:var(--mute);font-weight:500}
 #p-home .profit{font-size:clamp(34px,10.5vw,46px);margin:0}
 #p-home .pair{margin-top:8px;padding-top:8px}
@@ -246,6 +246,14 @@ button{cursor:pointer}
 .profit.neg,.o-tags .pf b.loss{color:var(--red)}
 .o-tags .pf b.even{color:var(--ink)}
 #p-home .m-lab span#range{white-space:nowrap;overflow:hidden;min-width:0;flex:1 1 0}
+/* 终验：记住口令时的失败页、已取消金额、可点范围、商品名不在词中断开 */
+.gate.saved .pwbox,.gate.saved .keep{display:none}
+.o-mid .amt.void{color:var(--grey);position:relative}
+.o-mid .amt.void::after{content:"";position:absolute;left:0;right:0;top:54%;border-top:1.5px solid currentColor}
+.hit h3 .nm,.row h4 .nm,.o-mid h4 .nm{display:inline-block}
+.chip::after,.seg button::after{inset:-4px -2px}
+.chip,.seg button{min-width:44px}
+.hit h3,.row h4,.o-mid h4{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .qhint{margin-top:14px;background:var(--fill);border-radius:14px;padding:14px;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
@@ -258,7 +266,7 @@ button{cursor:pointer}
     <div class="pwbox"><input id="gi" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="口令" placeholder="口令"><button type="button" class="show" id="gshow" aria-pressed="false" aria-label="显示口令">显示</button></div>
     <button class="btn" type="submit" id="gb">进入</button>
     <p class="err" id="ge" role="alert"></p>
-    <p class="keep"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>输一次，这台手机会记住，下次直接打开</p>
+    <p class="keep"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>这台手机会记住，下次不用再输</p>
   </form>
   <span class="demo">预览版 · 还没上线</span>
 </section>
@@ -352,7 +360,7 @@ const y2 = u => { const p = parts(cents(u)); return `${p.neg ? "−" : ""}¥${p.
 const fmt0 = n => { const r = Math.round(Math.abs(n)); return `${n < 0 && r ? "−" : ""}¥${th(r)}`; };   // 元（整数显示）
 const addU = (a, k) => a.reduce((x, o) => x + o[k], 0);
 const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2000); };
-const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; while (el.scrollWidth > el.clientWidth + 1 && f > 12 && g++ < 40) { f -= 1; el.style.fontSize = f + "px"; } };
+const fit = el => { el.style.fontSize = ""; let f = parseFloat(getComputedStyle(el).fontSize), g = 0; const min = el.matches(".alert .s, #range") ? 9 : 12; while (el.scrollWidth > el.clientWidth + 1 && f > min && g++ < 40) { f -= 0.5; el.style.fontSize = f + "px"; } };
 const fitAll = () => document.querySelectorAll(".pane.on .amt, .pane.on .alert .v, .pane.on .alert .s, .pane.on .sum b, .pane.on #range").forEach(fit);
 const chev = `<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
 const byId = id => I.find(p => p.id === id);
@@ -368,11 +376,12 @@ const inPer = (s, k) => { if (k === "all") return true; const t = today();
   if (k === "last") { const yy = +t.slice(0, 4), mm = +t.slice(5, 7), ly = mm === 1 ? yy - 1 : yy, lm = mm === 1 ? 12 : mm - 1; return s.slice(0, 7) === `${ly}-${pad(lm)}`; }
   return s >= mondayStr() && s <= t; };
 const rangeText = k => { const t = today(), mm = +t.slice(5, 7), paid = live().filter(o => o.paid).map(o => o.paidOn).sort();
-  const txt = {all: paid.length ? `${fd(paid[0])} 起` : "全部", month: `${mm} 月 1 日起`, last: `${mm === 1 ? 12 : mm - 1} 月整月`, week: `本周一（${fd(mondayStr())}）起`}[k];
+  const txt = {all: paid.length ? `${fd(paid[0])} 起` : "全部", month: `${t.slice(5, 8)}01 起`, last: `${mm === 1 ? 12 : mm - 1} 月整月`, week: `${mondayStr().slice(5)} 起（本周一）`}[k];
   return txt + " · 只算已收款"; };
 function home() {
   $("#seg").innerHTML = PER.map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${per === k}">${t}</button>`).join("");
-  $("#range").textContent = rangeText(per); requestAnimationFrame(() => fit($("#range")));
+  { const full = rangeText(per), el = $("#range"); el.textContent = full; el.title = full;
+    requestAnimationFrame(() => { fit(el); if (el.scrollWidth > el.clientWidth + 1) { el.textContent = full.replace(" · 只算已收款", ""); fit(el); } }); }
   const done = live().filter(o => o.paid && inPer(o.paidOn, per));
   const add = k => addU(done, k + "U");
   const sales = add("amt"), cost = add("cost"), comm = add("comm"), profit = add("profit"), buy = add("buy"), pack = add("pack"), ship = add("ship");
@@ -390,7 +399,7 @@ function home() {
   const sh = live().filter(o => o.paid && !o.shipped), shN = sh.reduce((a, o) => a + o.qty, 0);
   $("#aShip").innerHTML = `<p class="l">待交付${chev}</p><p class="v num">${shN}<span class="unit">瓶</span></p><p class="s">${sh.length ? `${sh.length} 单<br>已付没发` : "已付款的<br>都已发出"}</p>${sh.length ? `<span class="pill p-orange">要发货</span>` : `<span class="pill p-green">都发了</span>`}`;
   const sellSum = I.reduce((a, s) => a + Math.max(0, s.sell), 0), n1 = I.filter(s => s.sell === 1).length, n0 = I.filter(s => s.sell === 0).length, nx = I.filter(s => s.sell < 0).length;
-  $("#aStock").innerHTML = `<p class="l">可卖库存${chev}</p><p class="v num">${sellSum}<span class="unit">瓶</span></p><p class="s">仅剩1 · ${n1} 款<br>售完 · ${n0} 款</p>${nx ? `<span class="pill p-red">超卖 ${nx} 款</span>` : ""}`;
+  $("#aStock").innerHTML = `<p class="l">可卖库存${chev}</p><p class="v num">${sellSum}<span class="unit">瓶</span></p><p class="s">${n1} 款只剩 1 瓶<br>${n0} 款已售完</p>${nx ? `<span class="pill p-red">超卖 ${nx} 款</span>` : ""}`;
   $("#dueDot").hidden = !due.length; $("#dueDot").textContent = due.length;
 }
 
@@ -406,7 +415,7 @@ function stock() {
   if (q) {
     const num = (q.match(/^(\d{1,3})\s*号?$/) || [])[1], k = norm(q);
     const hit = ORDERED().filter(p => num ? String(p.no) === String(+num) : norm([p.no + "号", p.title, p.opt, p.spec, p.cat, p.id].join(" ")).includes(k)).filter(pass);
-    $("#stockOut").innerHTML = `<p class="count">${num ? `${+num} 号` : `「${esc(q)}」`} · 找到 <b class="num">${hit.length}</b> 个规格${num && hit.length > 1 ? "（同一款不同规格共用一个号）" : ""}</p>` +
+    $("#stockOut").innerHTML = `<p class="count">${num ? `${+num} 号` : `「${esc(q)}」`} · <b class="num">${hit.length}</b> 个规格</p>` +
       (hit.length ? hit.map(bigCard).join("") : `<div class="none"><b>没找到${num ? ` ${+num} 号` : ""}</b>${num ? `序号就是买家页上的编号，现在是 1–${MAXNO} 号` : "换个词试试，比如品牌名或「鱼油」"}<br><button type="button" data-clear>看全部库存</button></div>`);
   } else {
     const rows = ORDERED().filter(pass), sum = rows.reduce((a, p) => a + Math.max(0, p.stock), 0);
@@ -414,15 +423,19 @@ function stock() {
       (rows.length ? `<div class="list">${rows.map(row).join("")}</div>` : `<div class="none"><b>这一类现在没有</b><button type="button" data-s="all">看全部</button></div>`);
   }
 }
+// 商品名：品牌和中文名之间可以换行；中文名里「辅酶 Q10」这类中英混排的空格不断开
+const ttl = t => { const m = String(t).match(/^([^一-鿿]+?)\s+(?=[一-鿿])/), brand = m ? m[1] : "", rest = m ? t.slice(m[0].length) : String(t);
+  const nm = esc(rest).replace(/([一-鿿])\s+(?=[A-Za-z0-9])|([A-Za-z0-9])\s+(?=[一-鿿])|([A-Za-z0-9]+)\s+(?=\d)/g, (x, a, b, c) => (a || b || c) + " ");
+  return (brand ? `<span class="br">${esc(brand)}</span> ` : "") + `<span class="nm">${nm}</span>`; };
 const sn = n => n < 0 ? "−" + -n : String(n);   // 负数用真正的减号
 const pic = (src, lazy) => `<div class="pic"><img src="${esc(src)}" alt=""${lazy ? ` loading="lazy"` : ""} onerror="this.style.visibility='hidden'"></div>`;
 function bigCard(p) {
   return `<article class="hit"><div class="top">${pic(p.img)}
-    <div><h3><span class="no">${p.no}</span>${esc(p.title)}</h3><p class="sp">${esc(p.opt)}${p.price != null ? ` · 页面价 ${fmt0(p.price)}` : ""}</p><span class="pill st ${PILL[p.st]}">${p.st}</span></div></div>
+    <div><h3><span class="no">${p.no}</span>${ttl(p.title)}</h3><p class="sp">${esc(p.opt)}${p.price != null ? ` · 页面价 ${fmt0(p.price)}` : ""}</p><span class="pill st ${PILL[p.st]}">${p.st}</span></div></div>
     <div class="tri"><div><p>在手</p><b class="num">${sn(p.stock)}</b></div><div><p>已占用</p><b class="num">${p.hold}</b></div><div class="sell ${COL[p.st]}"><p>可卖</p><b class="num">${sn(p.sell)}</b></div></div></article>`; }
 function row(p) {
   return `<div class="row${p.sell === 0 ? " out" : ""}">${pic(p.img, true)}
-    <div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="sub">${esc(p.opt)} · 在手 ${sn(p.stock)}${p.hold ? ` · 占用 ${p.hold}` : ""}</p></div>
+    <div><h4><span class="no s">${p.no}</span>${ttl(p.title)}</h4><p class="sub">${esc(p.opt)} · 在手 ${sn(p.stock)}${p.hold ? ` · 占用 ${p.hold}` : ""}</p></div>
     <div class="r"><b class="num">${sn(p.sell)}</b><span class="pill ${PILL[p.st]}">${p.st}</span></div></div>`; }
 
 /* ---------- 销售记录 ---------- */
@@ -445,8 +458,8 @@ function order(o) { const p = byId(o.id) || {title: o.id, opt: "", img: "", no: 
   const payTag = o.cancel ? `<span class="pill p-grey">已取消</span>` : o.paid ? `<span class="pill p-green">已收款</span>` : `<span class="pill p-redl">未收款 · 欠 ${late} 天</span>${late > 7 ? `<span class="pill p-red">该催了</span>` : ""}`;
   const shipTag = o.cancel ? "" : o.shipped ? `<span class="pill p-grey">已发货</span>` : o.paid ? `<span class="pill p-orange">待发货</span>` : `<span class="pill p-grey">未发货</span>`;
   const pf = o.cancel ? "不计入" : o.paid ? `成本 ${y2(o.costU)}${o.commU ? ` · 提成 ${y2(o.commU)}` : ""} · ${cents(o.profitU) < 0 ? "亏" : "赚"} <b class="num${cents(o.profitU) < 0 ? " loss" : cents(o.profitU) === 0 ? " even" : ""}">${y2(Math.abs(o.profitU))}</b>` : "收齐后计入利润";   // 亏钱单写「亏 ¥xx」，不带负号
-  return `<article class="order${late > 7 ? " late" : ""}"><div class="o-top"><span class="num">#${esc(o.no)} · ${fd(o.date)} 下单</span><span class="who"><span class="av">${esc(String(o.seller).slice(-1))}</span>卖家 ${esc(o.seller)}${o.stype && o.stype !== "合伙人" ? `（${esc(o.stype)}）` : ""}</span></div>
-    <div class="o-mid">${pic(p.img)}<div><h4><span class="no s">${p.no}</span>${esc(p.title)}</h4><p class="q">${esc(p.opt)}<br><span class="num">成交价 ${y2(o.priceU).replace(/\.00$/, "")} × ${o.qty} 瓶</span></p></div><div class="amt num">${fmt2(o.amtU)}</div></div>
+  return `<article class="order${late > 7 ? " late" : ""}"><div class="o-top"><span class="num">#${esc(o.no)} · ${fd(o.date)} 下单</span><span class="who"><span class="av">${esc(String(o.seller).slice(-1))}</span>卖家 ${esc(o.seller)}</span></div>
+    <div class="o-mid">${pic(p.img)}<div><h4><span class="no s">${p.no}</span>${ttl(p.title)}</h4><p class="q">${esc(p.opt)}<br><span class="num">成交价 ${y2(o.priceU).replace(/\.00$/, "")} × ${o.qty} 瓶</span></p></div><div class="amt num${o.cancel ? " void" : ""}">${fmt2(o.amtU)}</div></div>
     <div class="o-tags">${payTag}${shipTag}<span class="pf">${pf}</span></div>${o.note ? `<p class="q" style="margin:8px 0 0;font-size:12.5px;color:var(--mute)">备注：${esc(o.note)}</p>` : ""}</article>`; }
 
 /* ---------- 工具：报价公式同旧工作台 team.html；快递按「元/单 ÷ 平均每单瓶数」摊到每瓶 ---------- */
@@ -504,7 +517,7 @@ function route() {
 }
 
 /* ---------- 解锁：口令 → PBKDF2 → AES-GCM（同 team.html） ---------- */
-const showGate = (msg, sub) => { $("#gate").hidden = false; $("#app").hidden = true; $("#tabbar").hidden = true; $("#ge").textContent = msg || ""; if (sub) $("#gsub").textContent = sub; };
+const showGate = (msg, sub) => { $("#gate").classList.remove("saved"); $("#gate").hidden = false; $("#app").hidden = true; $("#tabbar").hidden = true; $("#ge").textContent = msg || ""; if (sub) $("#gsub").textContent = sub; };
 const enter = () => { $("#gate").hidden = true; $("#app").hidden = false; $("#tabbar").hidden = false; };
 async function load() {
   if (ENC) return ENC;
@@ -536,11 +549,14 @@ async function tryOpen(pw, quiet) {
   catch (e) {
     const k = MSG[e.message] ? e.message : "load";
     if (k === "pw" && quiet) { try { localStorage.removeItem(PW_KEY); } catch (x) {} showGate("口令已更换，请输入新口令"); }
+    else if (k !== "pw" && quiet) {   // 已记住口令、但网络/加载失败：不显示输入框，只给提示和「重试」
+      showGate(k === "nocrypto" ? MSG[k] : "数据没加载出来，请检查网络"); $("#gate").classList.add("saved"); retryPw = pw;
+      $("#gb").textContent = "重试"; $("#gb").disabled = false; busy = false; return; }
     else { showGate(MSG[k]); if (k !== "pw") { retryPw = pw; $("#gb").textContent = "重试"; $("#gb").disabled = false; busy = false; return; } }
   }
   $("#gb").textContent = "进入"; $("#gb").disabled = false; busy = false;
 }
-$("#gf").addEventListener("submit", e => { e.preventDefault(); const pw = $("#gi").value.trim() || retryPw; if (!pw) { $("#ge").textContent = "请先输入口令"; return; } retryPw = ""; tryOpen(pw); });
+$("#gf").addEventListener("submit", e => { e.preventDefault(); if ($("#gate").classList.contains("saved") && retryPw) { const pw = retryPw; retryPw = ""; tryOpen(pw, true); return; } const pw = $("#gi").value.trim() || retryPw; if (!pw) { $("#ge").textContent = "请先输入口令"; return; } retryPw = ""; tryOpen(pw); });
 $("#gshow").addEventListener("click", () => { const i = $("#gi"), on = i.type === "password"; i.type = on ? "text" : "password"; $("#gshow").textContent = on ? "隐藏" : "显示"; $("#gshow").setAttribute("aria-pressed", on); $("#gshow").setAttribute("aria-label", on ? "隐藏口令" : "显示口令"); i.focus(); });
 $("#logout").addEventListener("click", () => { try { localStorage.removeItem(PW_KEY); } catch (e) {} D = S = null; I = []; O = []; $("#gi").value = ""; retryPw = ""; history.replaceState(null, "", location.pathname + location.search); showGate("已退出，这台手机不再记住口令"); });
 $("#tabbar").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { history.replaceState(null, "", "#" + b.dataset.t); go(b.dataset.t); } });
